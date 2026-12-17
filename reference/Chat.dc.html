@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parley — Conversation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./parley.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="col" style="padding: 16px 16px 10px; gap: 12px; flex: none; background: #ffffff; border-bottom: 1px solid #e3e8f0">
+<div class="row" style="gap: 12px"><a href="Home.dc.html" class="icb" aria-label="Back"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span class="av" style="width: 44px; height: 44px; background: #fff3d6; color: #26324a; font-size: 17px; position: relative">LU<span style="position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: #0f8a68; box-shadow: 0 0 0 2px #ffffff"></span></span>
+<span class="col grow"><b>Lucía</b><span class="xs t3">Barista · Café Luna, Madrid</span></span>
+<button type="button" class="icb" aria-pressed="{{allTr}}" aria-label="Show all translations" onClick="{{toggleAll}}" style="background: {{trBg}}; color: {{trFg}}"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h10 M8 3v2 M5 5c1 4 4 7 7 8 M11 5c-1 4-4 7-7 8 M13 21l4-10 4 10 M14.5 17.5h5"></path></svg></button></div>
+<div class="row" style="gap: 6px"><sc-for list="{{objs}}" as="o" hint-placeholder-count="3"><span class="row xs" style="gap: 5px; flex: 1; height: 30px; padding: 0 10px; border-radius: 999px; background: {{o.bg}}; color: {{o.fg}}; font-weight: 700; transition: all .3s; white-space: nowrap"><span style="display: grid; place-items: center; width: 14px">{{o.mark}}</span>{{o.t}}</span></sc-for></div>
+</div>
+<div class="scr" style="display: flex; flex-direction: column-reverse"><div class="col" style="padding: 16px; gap: 12px">
+<div class="row" style="justify-content: center"><span class="xs t3" style="padding: 4px 12px; border-radius: 999px; background: #eef2f8">Scene 3 · Order breakfast, then pay</span></div>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="3"><div class="col" style="align-items: {{m.al}}; gap: 4px; animation: pa-up .35s var(--ease) both">
+<sc-if value="{{m.isL}}" hint-placeholder-val="{{ true }}"><div class="col" style="max-width: 290px; gap: 8px; padding: 12px 14px; border-radius: 22px 22px 22px 6px; background: #ffffff; box-shadow: 0 0 0 1px #e3e8f0">
+<span lang="es" style="font-size: 16px; line-height: 1.4">{{m.es}}</span>
+<sc-if value="{{m.showEn}}" hint-placeholder-val="{{ false }}"><span class="sm t3" style="padding-top: 8px; border-top: 1px dashed #e3e8f0; animation: pa-fade .25s both">{{m.en}}</span></sc-if>
+<span class="row" style="gap: 4px; margin-left: -6px"><button type="button" onClick="{{m.play}}" aria-label="Play Lucía’s voice" class="row xs" style="gap: 6px; height: 32px; padding: 0 8px; border: 0; border-radius: 999px; background: {{m.playBg}}; cursor: pointer; font-weight: 700; color: #4b5873"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12"></path></svg><sc-if value="{{m.playing}}" hint-placeholder-val="{{ false }}"><span class="wave row" style="gap: 2px; height: 12px; color: #e4512f"><span style="height: 12px"></span><span style="height: 12px; animation-delay: .15s"></span><span style="height: 12px; animation-delay: .3s"></span><span style="height: 12px; animation-delay: .45s"></span></span></sc-if></button><button type="button" onClick="{{m.tr}}" aria-pressed="{{m.trSel}}" class="xs" style="height: 32px; padding: 0 8px; border: 0; border-radius: 999px; background: none; cursor: pointer; font-weight: 700; color: #4b5873">{{m.trLabel}}</button></span>
+</div></sc-if>
+<sc-if value="{{m.isMe}}" hint-placeholder-val="{{ false }}"><div lang="es" style="max-width: 290px; padding: 12px 14px; border-radius: 22px 22px 6px 22px; background: #2d6cf0; color: #ffffff; font-size: 16px; line-height: 1.4">{{m.pre}}<sc-if value="{{m.hasFix}}" hint-placeholder-val="{{ false }}"><button type="button" class="fix" style="text-decoration-color: #ffd36b" onClick="{{openFix}}" aria-label="Fix: {{m.fix}}">{{m.fix}}</button></sc-if>{{m.post}}</div>
+<sc-if value="{{m.hasNote}}" hint-placeholder-val="{{ false }}"><span class="row xs" style="gap: 5px; color: {{m.noteC}}; font-weight: 700">{{m.note}}</span></sc-if></sc-if>
+<sc-if value="{{m.isTyping}}" hint-placeholder-val="{{ false }}"><div class="dots row" style="gap: 4px; padding: 16px 18px; border-radius: 22px 22px 22px 6px; background: #ffffff; box-shadow: 0 0 0 1px #e3e8f0" role="status" aria-label="Lucía is typing"><span></span><span></span><span></span></div></sc-if>
+</div></sc-for>
+<sc-if value="{{complete}}" hint-placeholder-val="{{ false }}"><div class="col" style="gap: 10px; padding: 16px; border-radius: 22px; background: #dcf5ec; animation: pa-pop .45s var(--ease) both"><div class="row" style="gap: 10px; color: #0d6b50"><span class="row" style="gap: 2px; color: #e0a100"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg></span><b>Scene complete</b></div><span class="sm" style="color: #0d6b50">You ordered breakfast and paid, all in Spanish. 1 thing to fix.</span><a href="Review.dc.html" class="btn btn-i sm" style="height: 44px">See how you did<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></sc-if>
+</div></div>
+<div class="col" style="flex: none; padding: 10px 16px 22px; gap: 10px; background: #ffffff; border-top: 1px solid #e3e8f0">
+<sc-if value="{{hint}}" hint-placeholder-val="{{ false }}"><div class="row sm" style="gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fff3d6; color: #7a4b00; animation: pa-up .3s var(--ease) both"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"></path></svg><span>{{hintText}}</span></div></sc-if>
+<sc-if value="{{canTalk}}" hint-placeholder-val="{{ true }}"><div class="col" style="gap: 6px"><span class="xs t3">Say one of these, or anything you like</span><div class="row" style="gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px"><sc-for list="{{sugg}}" as="s" hint-placeholder-count="3"><button type="button" lang="es" class="chip" style="font-size: 14px" onClick="{{s.say}}">{{s.t}}</button></sc-for></div></div></sc-if>
+<div class="row" style="gap: 12px; justify-content: center">
+<button type="button" class="icb" aria-label="Get a hint" aria-pressed="{{hintSel}}" onClick="{{toggleHint}}" style="background: {{hintBg}}"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"></path></svg></button>
+<sc-if value="{{idleMic}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{listen}}" aria-label="Hold to talk" class="row" style="flex: 1; height: 60px; border-radius: 999px; border: 0; background: {{micBg}}; color: #fff; justify-content: center; gap: 10px; font-weight: 700; font-size: 16px; cursor: pointer; animation: {{micAnim}}"><svg class="i s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"></path></svg>{{micLabel}}</button></sc-if>
+<sc-if value="{{listening}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{stop}}" aria-label="Stop listening" class="row" style="flex: 1; height: 60px; border-radius: 999px; border: 0; background: #2d6cf0; color: #ffffff; justify-content: center; gap: 12px; cursor: pointer" role="status"><span class="wave row" style="gap: 3px; height: 26px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="12"><span style="height: {{b.h}}px; animation-delay: {{b.d}}"></span></sc-for></span><span class="sm" style="color: #ffffff; font-weight: 700">Listening…</span></button></sc-if>
+<button type="button" class="icb" aria-label="Type instead"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"></path></svg></button>
+</div>
+</div>
+<sc-if value="{{fixOpen}}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{closeFix}}"></div><div class="sheet" role="dialog" aria-label="Correction">
+<div class="grab"></div>
+<div class="col" style="gap: 16px">
+<span class="lbl" style="color: #e4512f">Small fix</span>
+<div class="row" lang="es" style="gap: 12px; flex-wrap: wrap"><span class="dsp" style="font-size: 26px; font-weight: 700; color: #66728c; text-decoration: line-through; text-decoration-color: #e4512f">un tostada</span><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span class="dsp" style="font-size: 26px; font-weight: 800; color: #0f8a68">una tostada</span></div>
+<p class="t2"><b style="color: #26324a">Tostada</b> is a feminine word, so it takes <b style="color: #26324a">una</b>, not <b style="color: #26324a">un</b>. Most nouns that end in <b style="color: #26324a">-a</b> are feminine.</p>
+<div class="col" style="gap: 8px; padding: 14px; border-radius: 18px; background: #f3f6fb"><span class="lbl">Same pattern</span><span lang="es" class="sm"><b>una</b> mesa · <b>una</b> cerveza · <b>una</b> galleta</span><span lang="es" class="sm t3">but: <b>el</b> día, <b>el</b> mapa (the odd ones out)</span></div>
+<div class="row" style="gap: 10px; padding: 12px 14px; border-radius: 18px; background: #e8f0ff; color: #1e3a7a"><span style="color: #2d6cf0"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"></path></svg></span><span class="sm">Sounds more natural in Spain: <b lang="es">“¿Me pones un café con leche?”</b></span></div>
+<div class="row" style="gap: 10px"><button type="button" class="btn btn-o" style="flex: 1" onClick="{{saveWord}}">{{saveLabel}}</button><button type="button" class="btn btn-i" style="flex: 1" onClick="{{closeFix}}">Got it</button></div>
+</div></div></sc-if>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="bottom: 170px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}</div></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._p); clearTimeout(this._l); clearTimeout(this._s); }
+  renderVals() {
+    const st = this.state || {};
+    const L0 = [{ k: 'L', es: '¡Buenos días! Bienvenido a Café Luna. ¿Qué te pongo?', en: 'Good morning! Welcome to Café Luna. What can I get you?' },
+      { k: 'me', pre: 'Hola. Quiero un café con leche y ', fix: 'un tostada', post: ', por favor.', note: '1 small fix · tap the underline', noteC: '#e4512f' },
+      { k: 'L', es: '¡Marchando! ¿La tostada con tomate o con mantequilla?', en: 'Coming right up! Do you want the toast with tomato or with butter?' }];
+    const TURNS = [
+      { s: [['Con tomate, por favor.', '¡Buena elección! Es la favorita aquí.', 'Good choice! It’s the favourite here.'], ['Con mantequilla y mermelada.', 'Perfecto, con mantequilla y mermelada.', 'Perfect, with butter and jam.'], ['¿Qué me recomiendas?', 'Te recomiendo con tomate y aceite. ¡Está buenísima!', 'I recommend tomato and olive oil. It’s really good!']], next: ['¿Para tomar aquí o para llevar?', 'For here or to take away?'], hint: 'Try “Con ___, por favor.” (With ___, please.)' },
+      { s: [['Para tomar aquí.', 'Vale, siéntate donde quieras.', 'OK, sit wherever you like.'], ['Para llevar, por favor.', 'Vale, te lo pongo para llevar.', 'OK, I’ll make it to take away.']], next: ['Son cuatro euros con cincuenta. ¿Pagas con tarjeta?', 'That’s four fifty. Paying by card?'], hint: '“Aquí” means here. “Para llevar” means to take away.' },
+      { s: [['Sí, con tarjeta.', '¡Gracias! Que aproveche.', 'Thanks! Enjoy your meal.'], ['En efectivo. Aquí tienes.', 'Gracias. Aquí tienes el cambio. ¡Que aproveche!', 'Thanks. Here’s your change. Enjoy!']], next: ['¡Hasta luego!', 'See you later!'], hint: '“Tarjeta” is card, “en efectivo” is cash.' }
+    ];
+    const log = st.log || [];
+    const turn = log.length;
+    const typing = !!st.typing;
+    const complete = turn >= 3 && !typing;
+    const tr = st.tr || {};
+    const allTr = !!st.all;
+    const msgs = L0.slice();
+    log.forEach((pick, i) => { const T = TURNS[i]; const [said, a, aEn] = T.s[pick.i]; msgs.push({ k: 'me', pre: said, note: pick.voice ? 'Said out loud · clear pronunciation' : 'Nice, that’s natural Spanish', noteC: '#0f8a68' }); if (i < turn - 1 || !typing) msgs.push({ k: 'L', es: a + ' ' + T.next[0], en: aEn + ' ' + T.next[1] }); });
+    if (typing) msgs.push({ k: 'typing' });
+    const ph = st.ph || 'idle';
+    const send = (i, voice) => { if (typing || turn >= 3) return; this.setState({ log: log.concat([{ i, voice }]), typing: true, hint: false, ph: 'idle' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ typing: false }), 1200); };
+    const objDone = [true, turn >= 1 && !(turn === 1 && typing), complete];
+    const toast = (t) => { this.setState({ toast: t }); clearTimeout(this._s); this._s = setTimeout(() => this.setState({ toast: '' }), 1800); };
+    return {
+      allTr: allTr ? 'true' : 'false', toggleAll: () => this.setState({ all: !allTr }), trBg: allTr ? '#2d6cf0' : '#ffffff', trFg: allTr ? '#ffffff' : '#2d6cf0',
+      objs: ['Drink', 'Food', 'Pay'].map((t, i) => ({ t, mark: objDone[i] ? '✓' : String(i + 1), bg: objDone[i] ? '#2d6cf0' : '#eef2f8', fg: objDone[i] ? '#ffffff' : '#66728c' })),
+      msgs: msgs.map((m, i) => ({ ...m, isL: m.k === 'L', isMe: m.k === 'me', isTyping: m.k === 'typing', al: m.k === 'me' ? 'flex-end' : 'flex-start',
+        es: m.es || '', en: m.en || '', pre: m.pre || '', fix: m.fix || '', post: m.post || '', hasFix: !!m.fix, hasNote: !!m.note, note: m.note || '', noteC: m.noteC || '',
+        showEn: allTr || !!tr[i], trSel: allTr || tr[i] ? 'true' : 'false', trLabel: allTr || tr[i] ? 'Hide English' : 'Translate', tr: () => this.setState({ tr: { ...tr, [i]: !tr[i] } }),
+        playing: st.play === i, playBg: st.play === i ? '#ffe8e1' : 'transparent', play: () => { this.setState({ play: i }); clearTimeout(this._p); this._p = setTimeout(() => this.setState({ play: null }), 1800); } })),
+      complete, canTalk: turn < 3 && !typing,
+      sugg: turn < 3 ? TURNS[turn].s.map(([t], i) => ({ t, say: () => send(i, false) })) : [],
+      hint: !!st.hint && turn < 3, hintText: turn < 3 ? TURNS[turn].hint : '', hintSel: st.hint ? 'true' : 'false', hintBg: st.hint ? '#fff3d6' : '#ffffff', toggleHint: () => this.setState({ hint: !st.hint }),
+      idleMic: ph === 'idle', listening: ph === 'listen',
+      micBg: turn >= 3 || typing ? '#c9d2e0' : '#e4512f', micAnim: turn >= 3 || typing ? 'none' : 'pa-ring 2s infinite', micLabel: complete ? 'Scene done' : typing ? 'Lucía is replying…' : 'Tap to talk',
+      listen: () => { if (typing || turn >= 3) return; this.setState({ ph: 'listen' }); clearTimeout(this._l); this._l = setTimeout(() => send(0, true), 1800); },
+      stop: () => { clearTimeout(this._l); send(0, true); },
+      bars: [10, 18, 26, 14, 22, 8, 20, 26, 12, 18, 24, 10].map((h, i) => ({ h, d: (i * 0.07).toFixed(2) + 's' })),
+      fixOpen: !!st.fix, openFix: () => this.setState({ fix: true }), closeFix: () => this.setState({ fix: false }),
+      saveLabel: st.saved ? 'Saved' : 'Save to words', saveWord: () => { if (!st.saved) { this.setState({ saved: true }); toast('“una tostada” added to your words'); } },
+      toast: st.toast || ''
+    };
+  }
+}
+
+</script>
+</body>
+</html>

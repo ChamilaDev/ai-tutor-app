@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parley — Welcome</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./parley.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<sc-if value="{{intro}}" hint-placeholder-val="{{ true }}">
+<div class="col" style="flex: 1; min-height: 0">
+<div class="row sp" style="padding: 22px 24px 0"><span class="row" style="gap: 8px"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 7a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-8l-6 5v-5.3A5 5 0 0 1 4 15z" fill="#2d6cf0"></path><path d="M11 9.5h8 M11 13.5h5" stroke="#ffbf3c" stroke-width="2.4" stroke-linecap="round"></path></svg><b class="dsp" style="font-size: 22px; font-weight: 800">parley</b></span>
+<a href="Home.dc.html" class="btn sm btn-o">I have an account</a></div>
+<div aria-hidden="true" style="position: relative; height: 420px; flex: none; margin-top: 8px">
+<div style="position: absolute; left: 50%; top: 122px; width: 176px; height: 176px; margin-left: -88px; border-radius: 50%; background: #ffbf3c; animation: pa-pop .7s var(--ease) both"></div>
+<div style="position: absolute; left: 50%; top: 136px; margin-left: -54px; width: 108px; height: 140px; border-radius: 54px 54px 20px 20px; background: #2d6cf0; animation: pa-up .8s var(--ease) .15s both"></div>
+<div style="position: absolute; left: 50%; top: 158px; margin-left: -22px; width: 44px; height: 78px; border-radius: 22px; box-shadow: inset 0 0 0 4px #ffffff"></div>
+<div style="position: absolute; left: 50%; top: 276px; margin-left: -4px; width: 8px; height: 36px; background: #2d6cf0"></div>
+<div style="position: absolute; left: 50%; top: 310px; margin-left: -40px; width: 80px; height: 8px; border-radius: 4px; background: #2d6cf0"></div>
+<sc-for list="{{bubbles}}" as="b" hint-placeholder-count="6"><div style="position: absolute; left: {{b.x}}px; top: {{b.y}}px; animation: pa-up .6s var(--ease) {{b.d}} both"><div lang="{{b.lang}}" style="padding: 9px 14px; border-radius: 18px; border-bottom-{{b.side}}-radius: 4px; background: {{b.bg}}; color: {{b.fg}}; font-weight: 700; font-size: 15px; white-space: nowrap; box-shadow: 0 10px 24px -14px rgba(30,50,90,.45); animation: pa-float {{b.f}} ease-in-out infinite">{{b.t}}</div></div></sc-for>
+</div>
+<div class="col" style="padding: 0 24px; gap: 12px; flex: 1">
+<h1 class="h1 up a2" style="font-size: 38px">Learn a language by actually talking.</h1>
+<p class="t2 up a3" style="font-size: 16px">Real conversations with an AI tutor who gently fixes your mistakes. Five minutes a day, no flashcard grind.</p>
+</div>
+<div class="col up a4" style="padding: 16px 24px 30px; gap: 10px"><button type="button" class="btn btn-i" style="width: 100%" onClick="{{next}}">Get started<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><span class="xs t3" style="text-align: center">Free for 7 days. Spanish, French, Japanese, Italian and German.</span></div>
+</div>
+</sc-if>
+<sc-if value="{{steps}}" hint-placeholder-val="{{ false }}">
+<div class="col" style="flex: 1; min-height: 0">
+<div class="row" style="padding: 22px 24px 0; gap: 14px"><button type="button" class="icb" aria-label="Back" onClick="{{back}}"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><div class="row grow" style="gap: 6px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="flex: 1; height: 6px; border-radius: 3px; background: {{d.c}}; transition: background .3s"></span></sc-for></div><span class="xs t3" style="width: 32px; text-align: right">{{stepNo}}/4</span></div>
+<div class="scr"><div class="col" style="padding: 28px 24px 16px; gap: 22px; animation: pa-up .45s var(--ease) both" key="{{stepNo}}">
+<div class="col" style="gap: 8px"><h1 class="h1">{{q}}</h1><p class="t2">{{qSub}}</p></div>
+<sc-if value="{{isLang}}" hint-placeholder-val="{{ true }}"><div class="col" style="gap: 10px"><sc-for list="{{langs}}" as="l" hint-placeholder-count="5"><button type="button" onClick="{{l.pick}}" aria-pressed="{{l.sel}}" class="row" style="gap: 14px; padding: 14px 16px; border-radius: 20px; border: 0; cursor: pointer; text-align: left; background: {{l.bg}}; box-shadow: {{l.sh}}; transition: all .2s"><span lang="{{l.code}}" class="av" style="width: 46px; height: 46px; background: {{l.tint}}; color: #26324a; font-size: 15px">{{l.hi}}</span><span class="col grow"><b>{{l.name}}</b><span class="xs t3">{{l.note}}</span></span><span style="width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: {{l.chkBg}}; color: #ffffff; box-shadow: inset 0 0 0 1.5px {{l.chkBd}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span></button></sc-for></div></sc-if>
+<sc-if value="{{isWhy}}" hint-placeholder-val="{{ false }}"><div class="row wr" style="gap: 10px"><sc-for list="{{whys}}" as="w" hint-placeholder-count="6"><button type="button" class="{{w.cls}}" aria-pressed="{{w.sel}}" onClick="{{w.pick}}">{{w.t}}</button></sc-for></div></sc-if>
+<sc-if value="{{isLevel}}" hint-placeholder-val="{{ false }}"><div class="col" style="gap: 10px"><sc-for list="{{levels}}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{v.pick}}" aria-pressed="{{v.sel}}" class="col" style="gap: 4px; padding: 16px 18px; border-radius: 20px; border: 0; cursor: pointer; text-align: left; background: {{v.bg}}; color: {{v.fg}}; box-shadow: {{v.sh}}; transition: all .2s"><span class="row sp"><b style="font-size: 16px">{{v.t}}</b><span class="row" style="gap: 3px"><sc-for list="{{v.bars}}" as="x" hint-placeholder-count="3"><span style="width: 5px; height: {{x.h}}px; border-radius: 2px; background: {{x.c}}"></span></sc-for></span></span><span lang="es" class="sm" style="opacity: .75; font-style: italic">{{v.ex}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{isGoal}}" hint-placeholder-val="{{ false }}"><div class="col" style="gap: 18px"><div class="row" style="justify-content: center; align-items: baseline; gap: 6px; padding: 10px 0"><span class="dsp" style="font-size: 88px; font-weight: 800; line-height: 1">{{mins}}</span><span class="h2 t3">min a day</span></div><div class="row" style="gap: 8px"><sc-for list="{{goals}}" as="g" hint-placeholder-count="4"><button type="button" class="{{g.cls}}" style="flex: 1; justify-content: center" aria-pressed="{{g.sel}}" onClick="{{g.pick}}">{{g.t}}</button></sc-for></div><div class="card row" style="padding: 14px 16px; gap: 12px"><span class="av" style="width: 40px; height: 40px; background: #fff3d6; color: #8a5a00"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"></path></svg></span><span class="sm t2">{{goalNote}}</span></div></div></sc-if>
+</div></div>
+<div style="padding: 12px 24px 30px"><sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-i" style="width: 100%" onClick="{{next}}">Continue</button></sc-if><sc-if value="{{last}}" hint-placeholder-val="{{ false }}"><a href="Home.dc.html" class="btn btn-t" style="width: 100%"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"></path></svg>Start my first conversation</a></sc-if></div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const s = st.s ?? 0;
+    const L = [['Spanish', 'es', 'Hola', 'Most picked · 21 scenes', '#fff3d6'], ['French', 'fr', 'Salut', '18 scenes', '#e8f0ff'], ['Japanese', 'ja', 'やあ', '16 scenes · script help', '#ffe8e1'], ['Italian', 'it', 'Ciao', '14 scenes', '#dcf5ec'], ['German', 'de', 'Hallo', '14 scenes', '#eef2f8']];
+    const lang = st.lang ?? 0;
+    const W = ['Travel', 'Work', 'Family', 'Moving abroad', 'School', 'Just for fun'];
+    const why = st.why || { 0: true };
+    const V = [['Brand new', '¿Dónde está el baño?', 1], ['I know some words', 'Quiero un café, por favor.', 2], ['I can hold a chat', 'Ayer fui al mercado con mi hermana.', 3]];
+    const lv = st.lv ?? 1;
+    const G = [5, 10, 15, 20];
+    const g = st.g ?? 15;
+    const set = (k, v) => this.setState({ [k]: v });
+    const B = [['Hola', 'es', 34, 52, '#ffffff', '#26324a', 'left', '0s', '5s'], ['Bonjour', 'fr', 250, 76, '#2d6cf0', '#fff', 'right', '.1s', '6s'], ['こんにちは', 'ja', 18, 226, '#e4512f', '#fff', 'left', '.2s', '5.5s'], ['Ciao!', 'it', 274, 216, '#ffffff', '#26324a', 'right', '.3s', '4.6s'], ['Hallo', 'de', 60, 338, '#0f8a68', '#fff', 'left', '.4s', '6.4s'], ['¿Qué tal?', 'es', 236, 336, '#ffbf3c', '#26324a', 'right', '.5s', '5.2s']];
+    const Q = [['Which language?', 'You can add more later.'], ['What’s it for?', 'Pick any. Lucía will choose scenes that fit.'], ['How much do you know?', 'Tap the line you could say today.'], ['Your daily goal', 'Small and steady beats long and rare.']];
+    return {
+      intro: s === 0, steps: s > 0, stepNo: s, last: s === 4, notLast: s > 0 && s < 4,
+      next: () => set('s', Math.min(4, s + 1)), back: () => set('s', s - 1),
+      bubbles: B.map(([t, l, x, y, bg, fg, side, d, f]) => ({ t, lang: l, x, y, bg, fg, side, d, f })),
+      dots: [1, 2, 3, 4].map((i) => ({ c: i <= s ? '#2d6cf0' : '#e3e8f0' })),
+      q: (Q[s - 1] || Q[0])[0], qSub: (Q[s - 1] || Q[0])[1],
+      isLang: s === 1, isWhy: s === 2, isLevel: s === 3, isGoal: s === 4,
+      langs: L.map(([name, code, hi, note, tint], i) => { const on = i === lang; return { name, code, hi, note, tint, sel: on ? 'true' : 'false', bg: on ? '#ffffff' : 'transparent', sh: on ? 'inset 0 0 0 2px #2d6cf0' : 'inset 0 0 0 1.5px #e3e8f0', chkBg: on ? '#2d6cf0' : 'transparent', chkBd: on ? '#2d6cf0' : '#c9d2e0', pick: () => set('lang', i) }; }),
+      whys: W.map((t, i) => ({ t, cls: 'chip' + (why[i] ? ' on' : ''), sel: why[i] ? 'true' : 'false', pick: () => this.setState({ why: { ...why, [i]: !why[i] } }) })),
+      levels: V.map(([t, ex, n], i) => { const on = i === lv; return { t, ex, sel: on ? 'true' : 'false', bg: on ? '#2d6cf0' : '#ffffff', fg: on ? '#ffffff' : '#26324a', sh: on ? 'none' : 'inset 0 0 0 1.5px #e3e8f0', bars: [1, 2, 3].map((k) => ({ h: 6 + k * 4, c: k <= n ? (on ? '#ffbf3c' : '#2d6cf0') : (on ? 'rgba(255,255,255,.35)' : '#e3e8f0') })), pick: () => set('lv', i) }; }),
+      mins: g, goals: G.map((m) => ({ t: m + ' min', cls: 'chip' + (m === g ? ' on' : ''), sel: m === g ? 'true' : 'false', pick: () => set('g', m) })),
+      goalNote: g >= 15 ? 'About two scenes a day. Most people reach B1 in ' + (g >= 20 ? '7' : '9') + ' months at this pace.' : 'About one scene a day. A great habit to start with.'
+    };
+  }
+}
+
+</script>
+</body>
+</html>

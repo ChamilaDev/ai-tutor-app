@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parley — Scenes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./parley.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="col" style="padding: 20px 20px 10px; gap: 12px; flex: none">
+<div class="row sp"><span class="col"><span class="lbl">Spanish · Unit 3 of 6</span><b class="h1" style="font-size: 26px">A week in Madrid</b></span><button type="button" class="icb" aria-label="All units"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></button></div>
+<div class="row" style="gap: 10px"><div class="bar grow" style="height: 10px"><span style="width: 25%; background: #2d6cf0"></span></div><span class="xs t2" style="font-weight: 700">2 of 8 scenes</span></div>
+</div>
+<div class="scr">
+<div style="position: relative; height: {{pathH}}px; margin: 6px 20px 0">
+<svg aria-hidden="true" width="350" height="{{pathH}}" style="position: absolute; left: 0; top: 0"><path d="{{doneD}}" fill="none" stroke="#2d6cf0" stroke-width="4" stroke-linecap="round"></path><path d="{{todoD}}" fill="none" stroke="#c9d2e0" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"></path></svg>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="8"><button type="button" onClick="{{n.pick}}" aria-label="{{n.aria}}" class="row" style="position: absolute; left: {{n.x}}px; top: {{n.y}}px; gap: 12px; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; flex-direction: {{n.dir}}; animation: pa-up .5s var(--ease) {{n.d}} both">
+<span style="width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; flex: none; background: {{n.bg}}; color: {{n.fg}}; box-shadow: {{n.sh}}; animation: {{n.anim}}; transition: transform .2s; transform: {{n.sc}}"><sc-if value="{{n.isDone}}" hint-placeholder-val="{{ true }}"><svg class="i s26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></sc-if><sc-if value="{{n.isNow}}" hint-placeholder-val="{{ false }}"><svg class="i s26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"></path></svg></sc-if><sc-if value="{{n.isLock}}" hint-placeholder-val="{{ false }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if></span>
+<span class="col" style="width: 136px; align-items: {{n.al}}; text-align: {{n.ta}}"><b class="sm" style="line-height: 1.2; color: {{n.tc}}">{{n.t}}</b><span class="xs t3">{{n.sub}}</span><sc-if value="{{n.stars}}" hint-placeholder-val="{{ false }}"><span class="row" style="gap: 2px; color: #e0a100; margin-top: 2px"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg></span></sc-if></span>
+</button></sc-for>
+</div>
+<div class="card col" style="margin: 10px 20px 24px; padding: 18px; gap: 12px">
+<div class="row" style="gap: 10px"><span class="av" style="width: 40px; height: 40px; background: #ffe8e1; color: #e4512f"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"></path></svg></span><span class="col"><b>Make your own scene</b><span class="xs t3">Describe a real situation you’re nervous about.</span></span></div>
+<label class="col" style="gap: 6px"><span class="sm t2" style="font-weight: 600">What happens?</span><textarea rows="2" value="{{custom}}" onChange="{{setCustom}}" style="font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid #e3e8f0; background: #f3f6fb; resize: none; color: #26324a"></textarea></label>
+<div class="row wr" style="gap: 8px"><sc-for list="{{ideas}}" as="i" hint-placeholder-count="3"><button type="button" class="chip" style="min-height: 34px; font-size: 13px; padding: 0 12px" onClick="{{i.pick}}">{{i.t}}</button></sc-for></div>
+<sc-if value="{{genIdle}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-i sm" style="width: 100%; height: 46px" onClick="{{gen}}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Build this scene</button></sc-if>
+<sc-if value="{{genBusy}}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 10px; height: 46px; justify-content: center; border-radius: 999px; background: #eef2f8" role="status"><span class="dots row" style="gap: 4px"><span></span><span></span><span></span></span><span class="sm" style="font-weight: 600">Lucía is setting the scene…</span></div></sc-if>
+<sc-if value="{{genDone}}" hint-placeholder-val="{{ false }}"><div class="col" style="gap: 10px; padding: 14px; border-radius: 18px; background: #2d6cf0; color: #ffffff; animation: pa-pop .4s var(--ease) both"><span class="lbl" style="color: #dbe6ff">New scene · about 6 min</span><b class="h2">{{genTitle}}</b><span class="sm" style="color: #e3ecff">{{genWho}}</span><div class="row wr" style="gap: 6px"><sc-for list="{{genGoals}}" as="g" hint-placeholder-count="3"><span class="xs" style="padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.12)">{{g.t}}</span></sc-for></div><a href="Chat.dc.html" class="btn btn-t sm" style="height: 44px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"></path></svg>Start talking</a></div></sc-if>
+</div>
+</div>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{close}}"></div><div class="sheet" role="dialog" aria-label="{{sel.t}}">
+<div class="grab"></div>
+<div class="col" style="gap: 16px">
+<div class="row" style="gap: 14px"><span class="av" style="width: 56px; height: 56px; background: {{sel.tint}}; color: #26324a; font-size: 20px">{{sel.ini}}</span><span class="col grow"><span class="lbl">Scene {{sel.no}} · {{sel.min}} min</span><b class="h2">{{sel.t}}</b><span class="sm t2">{{sel.who}}</span></span></div>
+<div class="col" style="gap: 8px"><span class="lbl">You’ll practise</span><sc-for list="{{sel.goals}}" as="g" hint-placeholder-count="3"><div class="row sm" style="gap: 10px"><span style="width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: {{g.bg}}; color: #ffffff; box-shadow: inset 0 0 0 1.5px {{g.bd}}"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>{{g.t}}</div></sc-for></div>
+<div class="row" style="gap: 8px; padding: 12px 14px; border-radius: 16px; background: #f3f6fb"><span class="t3"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12"></path></svg></span><span lang="es" class="sm" style="font-style: italic">{{sel.line}}</span></div>
+<sc-if value="{{sel.locked}}" hint-placeholder-val="{{ false }}"><div class="row sm t2" style="gap: 8px; justify-content: center; height: 52px; border-radius: 999px; background: #eef2f8"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Finish “At a café” to unlock</div></sc-if>
+<sc-if value="{{sel.open}}" hint-placeholder-val="{{ true }}"><a href="Chat.dc.html" class="btn btn-t" style="width: 100%"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"></path></svg>{{sel.cta}}</a></sc-if>
+</div></div></sc-if>
+<nav class="tabs" aria-label="Main">
+<a href="Home.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Today</a>
+<a href="Scenes.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"></path></svg>Scenes</a>
+<a href="Chat.dc.html" class="tab" aria-label="Talk to Lucía"><span class="talk"><svg class="i s26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"></path></svg></span></a>
+<a href="Words.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h12a1 1 0 0 1 1 1v12 M4 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"></path></svg>Words</a>
+<a href="Progress.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg>Progress</a>
+</nav>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const S = [
+      ['Meeting people', 'Ana at a language exchange', 'AN', '#dcf5ec', 5, ['Say who you are', 'Ask where someone’s from', 'Swap numbers'], '¡Encantada! ¿De dónde eres?'],
+      ['Buying a metro ticket', 'Pablo at the ticket desk', 'PA', '#e8f0ff', 5, ['Ask for a 10-trip card', 'Understand the price', 'Ask which line to take'], '¿Bono de diez viajes o sencillo?'],
+      ['At a café', 'Lucía, barista at Café Luna', 'LU', '#fff3d6', 6, ['Order a drink', 'Order food', 'Pay and say goodbye'], '¡Buenos días! ¿Qué te pongo?'],
+      ['Hostel check-in', 'Diego at reception', 'DI', '#ffe8e1', 7, ['Give your booking name', 'Ask about breakfast', 'Ask for the wifi password'], 'Hola, ¿tienes una reserva?'],
+      ['Asking for directions', 'A stranger in Sol', 'SO', '#e8f0ff', 6, ['Ask the way to a museum', 'Follow left and right', 'Thank them'], 'Sigue recto y gira a la izquierda.'],
+      ['Tapas with friends', 'Marta and Javi', 'MJ', '#dcf5ec', 8, ['Order to share', 'Talk about your day', 'Split the bill'], '¿Pedimos unas bravas?'],
+      ['At the pharmacy', 'Carmen, the pharmacist', 'CA', '#eef2f8', 6, ['Describe how you feel', 'Ask how to take it', 'Ask the price'], '¿Qué te pasa? ¿Desde cuándo?'],
+      ['Small talk on the train', 'An older man to Toledo', 'TO', '#fff3d6', 8, ['Talk about where you’re from', 'Talk about your trip', 'Say goodbye politely'], '¿Es tu primera vez en España?']
+    ];
+    const X = [8, 150, 236, 150, 8, 150, 236, 150];
+    const pts = X.map((x, i) => [x + 32, i * 108 + 32]);
+    const seg = (a, b) => pts.slice(a, b + 1).map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+    const sel = st.sel;
+    const ideas = [['Returning a jacket', 'Returning a jacket that doesn’t fit at a shop in Gran Vía'], ['Lost my phone', 'Telling the police I lost my phone on the metro'], ['Job interview', 'A short job interview for a café job']];
+    const g = st.g || 'idle';
+    const custom = st.custom ?? 'Returning a jacket that doesn’t fit at a shop in Gran Vía';
+    const mk = (i) => { const [t, who, ini, tint, min, goals, line] = S[i]; const state = i < 2 ? 'done' : i === 2 ? 'now' : 'locked';
+      return { t, who, ini, tint, min, line, no: i + 1, locked: state === 'locked', open: state !== 'locked', cta: state === 'done' ? 'Practise again' : 'Continue scene', goals: goals.map((x, k) => { const ok = state === 'done' || (state === 'now' && k === 0); return { t: x, bg: ok ? '#0f8a68' : 'transparent', bd: ok ? '#0f8a68' : '#c9d2e0' }; }) }; };
+    return {
+      pathH: 7 * 108 + 64 + 30, doneD: seg(0, 2), todoD: seg(2, 7),
+      nodes: S.map(([t, who, , , min], i) => { const state = i < 2 ? 'done' : i === 2 ? 'now' : 'locked'; const right = X[i] >= 150;
+        return { t, sub: state === 'now' ? 'You’re here · ' + min + ' min' : state === 'done' ? 'Done' : min + ' min', x: right ? X[i] - 148 : X[i], y: i * 108, dir: right ? 'row-reverse' : 'row', al: right ? 'flex-end' : 'flex-start', ta: right ? 'right' : 'left',
+          bg: state === 'done' ? '#2d6cf0' : state === 'now' ? '#e4512f' : '#eef2f8', fg: state === 'locked' ? '#98a3b8' : '#ffffff', tc: state === 'locked' ? '#66728c' : '#26324a',
+          sh: state === 'now' ? '0 0 0 6px #ffffff, 0 0 0 8px #e4512f' : '0 0 0 6px #ffffff', anim: state === 'now' ? 'pa-ring 1.8s infinite' : 'none', sc: sel === i ? 'scale(1.08)' : 'none',
+          isDone: state === 'done', isNow: state === 'now', isLock: state === 'locked', stars: state === 'done', d: (i * 0.05).toFixed(2) + 's', aria: t + ', ' + (state === 'locked' ? 'locked' : state === 'now' ? 'in progress' : 'done'), pick: () => this.setState({ sel: i }) }; }),
+      open: sel != null, close: () => this.setState({ sel: null }), sel: mk(sel ?? 2),
+      custom, setCustom: (e) => this.setState({ custom: e.target.value, g: 'idle' }),
+      ideas: ideas.map(([t, full]) => ({ t, pick: () => this.setState({ custom: full, g: 'idle' }) })),
+      genIdle: g === 'idle', genBusy: g === 'busy', genDone: g === 'done',
+      gen: () => { this.setState({ g: 'busy' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ g: 'done' }), 1600); },
+      genTitle: /phone/i.test(custom) ? 'Reporting a lost phone' : /interview/i.test(custom) ? 'A café job interview' : 'Returning a jacket', genWho: /phone/i.test(custom) ? 'Officer Ruiz at a police station near Sol' : /interview/i.test(custom) ? 'Elena, the café manager' : 'Sofía, a shop assistant on Gran Vía',
+      genGoals: (/phone/i.test(custom) ? ['Say what happened', 'Describe your phone', 'Give your contact'] : /interview/i.test(custom) ? ['Talk about experience', 'Say when you can work', 'Ask about pay'] : ['Say it doesn’t fit', 'Ask for another size', 'Ask for a refund']).map((t) => ({ t }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

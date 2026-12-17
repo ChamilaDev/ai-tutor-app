@@ -1,0 +1,89 @@
+/* Parley: Tailwind CSS v4 theme. Copy to src/index.css.
+   White background, friendly blue primary, coral = speaking, yellow = streaks, green = correct. Navy text, never black.
+   Bricolage Grotesque (headings, big numbers) + Figtree (UI, conversation). */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff; --card: #ffffff; --soft: #f3f6fb; --card-2: #eef2f8; --line: #e3e8f0; --line-2: #c9d2e0;
+  --ink: #26324a; --tx-2: #4b5873; --tx-3: #66728c; --tx-4: #98a3b8;
+  --blue: #2d6cf0; --blue-h: #1f55c9; --blue-soft: #e8f0ff; --blue-on: #dbe6ff;
+  --coral: #e4512f; --coral-h: #c9401f; --coral-soft: #ffe8e1; --coral-ink: #b33a1c;
+  --sun: #ffbf3c; --sun-soft: #fff3d6; --sun-ink: #7a4b00; --sun-icon: #e08a00;
+  --green: #0f8a68; --green-soft: #dcf5ec; --green-ink: #0d6b50;
+  --sky-ink: #1e3a7a; --fix-on-blue: #ffd36b;
+  --pop: 0 30px 60px -24px rgb(30 50 90 / .3);
+  --card-shadow: 0 0 0 1px var(--line), 0 8px 20px -14px rgb(30 50 90 / .18);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg); --color-card: var(--card); --color-soft: var(--soft); --color-card-2: var(--card-2);
+  --color-line: var(--line); --color-line-2: var(--line-2);
+  --color-ink: var(--ink); --color-tx-2: var(--tx-2); --color-tx-3: var(--tx-3); --color-tx-4: var(--tx-4);
+  --color-blue: var(--blue); --color-blue-h: var(--blue-h); --color-blue-soft: var(--blue-soft); --color-blue-on: var(--blue-on);
+  --color-coral: var(--coral); --color-coral-h: var(--coral-h); --color-coral-soft: var(--coral-soft); --color-coral-ink: var(--coral-ink);
+  --color-sun: var(--sun); --color-sun-soft: var(--sun-soft); --color-sun-ink: var(--sun-ink); --color-sun-icon: var(--sun-icon);
+  --color-green: var(--green); --color-green-soft: var(--green-soft); --color-green-ink: var(--green-ink);
+  --color-sky-ink: var(--sky-ink); --color-fix-on-blue: var(--fix-on-blue);
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 18px; --radius-xl: 22px; --radius-2xl: 24px; --radius-3xl: 30px;
+  --shadow-card: var(--card-shadow); --shadow-pop: var(--pop);
+  --ease-pa: cubic-bezier(.2, .8, .2, 1);
+
+  --animate-up: up .6s var(--ease) both;
+  --animate-fade: fade .3s both;
+  --animate-pop: pop .4s var(--ease) both;
+  --animate-dot: dot 1.2s infinite;
+  --animate-wave: wave .9s ease-in-out infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-ring-coral: ring-coral 2s infinite;
+  --animate-star: star .5s var(--ease) both;
+  --animate-out-l: out-l .32s var(--ease) both;
+  --animate-out-r: out-r .32s var(--ease) both;
+
+  @keyframes up { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.9); } }
+  @keyframes dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+  @keyframes wave { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  @keyframes float { 50% { transform: translateY(-7px); } }
+  @keyframes ring-coral { 0% { box-shadow: 0 0 0 0 rgb(228 81 47 / .45); } 80%, 100% { box-shadow: 0 0 0 18px rgb(228 81 47 / 0); } }
+  @keyframes draw { from { stroke-dashoffset: var(--c, 200); } }
+  @keyframes star { from { opacity: 0; transform: scale(.3) rotate(-30deg); } }
+  @keyframes out-l { to { opacity: 0; transform: translateX(-120%) rotate(-12deg); } }
+  @keyframes out-r { to { opacity: 0; transform: translateX(120%) rotate(12deg); } }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  @keyframes grow-y { from { transform: scaleY(0); } }
+}
+
+/* ---------- App feel ---------- */
+html, body, #root { height: 100%; margin: 0; background: var(--bg); overflow: hidden; overscroll-behavior: none; }
+body {
+  font-family: var(--font-sans); font-size: 15px; line-height: 1.45; color: var(--ink);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+button, a, [role="button"], [role="tab"], [role="switch"], label { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+input, textarea { font-size: 16px; user-select: text; } /* 16px stops iOS zooming on focus */
+.app-frame { height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: var(--bg); }
+.app-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.app-scroll::-webkit-scrollbar { display: none; }
+.safe-top { padding-top: max(16px, env(safe-area-inset-top)); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Helpers ---------- */
+@utility display { font-family: var(--font-display); letter-spacing: -.03em; }
+@utility lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tx-3); }
+@utility card { background: var(--card); border-radius: 24px; box-shadow: var(--card-shadow); }
+@utility press { transition: transform .15s, background-color .2s, box-shadow .2s; &:active { transform: scale(.97); } }
+/* A mistake inside a learner bubble: yellow wavy underline (coral on light backgrounds) */
+@utility fix { text-decoration: underline wavy var(--fix-on-blue); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

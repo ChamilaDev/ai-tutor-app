@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parley — Scene review</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./parley.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="row sp" style="padding: 16px 16px 0; flex: none"><a href="Chat.dc.html" class="icb" aria-label="Back to the conversation"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></a><span class="xs t3">At a café · 6 min</span><span style="width: 44px"></span></div>
+<div class="scr"><div class="col" style="padding: 8px 20px 24px; gap: 16px">
+<div class="col" style="align-items: center; gap: 8px; padding: 6px 0 4px">
+<div class="row" style="gap: 6px; color: #e0a100"><span style="animation: pa-star .5s var(--ease) .1s both"><svg class="i s40" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg></span><span style="animation: pa-star .5s var(--ease) .3s both; transform: translateY(-10px)"><svg class="i s48" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg></span><span style="animation: pa-star .5s var(--ease) .5s both"><svg class="i s40" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg></span></div>
+<h1 class="h1" style="text-align: center">¡Muy bien, Kavindu!</h1>
+<p class="t2" style="text-align: center">You ordered breakfast and paid, all in Spanish.</p>
+</div>
+<div class="row up a1" style="gap: 8px"><sc-for list="{{stats}}" as="s" hint-placeholder-count="3"><div class="card col" style="flex: 1; padding: 12px; gap: 2px; align-items: center"><b class="dsp" style="font-size: 26px; font-weight: 800">{{s.v}}</b><span class="xs t3">{{s.l}}</span></div></sc-for></div>
+<div class="card col up a2" style="padding: 16px 18px; gap: 12px"><b class="h3">How it sounded</b>
+<sc-for list="{{skills}}" as="k" hint-placeholder-count="4"><div class="col" style="gap: 6px"><div class="row sp sm"><span>{{k.t}}</span><span class="t3">{{k.note}}</span></div><div class="row" style="gap: 4px"><sc-for list="{{k.seg}}" as="g" hint-placeholder-count="5"><span style="flex: 1; height: 8px; border-radius: 4px; background: {{g.c}}; transform-origin: left; animation: pa-grow .5s var(--ease) {{g.d}} both"></span></sc-for></div></div></sc-for>
+<div class="row" style="gap: 12px; padding: 10px 12px; border-radius: 16px; background: #f3f6fb"><button type="button" onClick="{{play}}" aria-label="{{playLabel}}" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: #2d6cf0; color: #ffffff; display: grid; place-items: center; cursor: pointer; flex: none"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M8 5v14l11-7z"></path></svg></button><span class="col grow" style="gap: 6px"><span class="xs" style="font-weight: 700">Listen to your answers</span><span style="height: 4px; border-radius: 2px; background: #e3e8f0; overflow: hidden"><span style="display: block; height: 100%; width: {{progW}}; background: #e4512f; transition: width {{progT}} linear"></span></span></span><span class="xs t3">0:24</span></div>
+</div>
+<div class="col up a3" style="gap: 10px"><b class="h3">Fix next time</b>
+<sc-for list="{{fixes}}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.exp}}" class="card col" style="padding: 14px 16px; gap: 8px; border: 0; width: 100%; text-align: left; cursor: pointer">
+<span class="row" style="gap: 10px"><span class="xs" style="padding: 3px 8px; border-radius: 999px; background: {{f.tagBg}}; color: {{f.tagFg}}; font-weight: 700">{{f.tag}}</span><span class="grow"></span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+<span lang="es" class="row wr" style="gap: 8px; font-size: 16px"><span style="color: #66728c; text-decoration: line-through; text-decoration-color: #e4512f">{{f.from}}</span><span class="t3">→</span><b style="color: #0f8a68">{{f.to}}</b></span>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><span class="sm t2" style="animation: pa-fade .25s both">{{f.why}}</span></sc-if>
+</button></sc-for></div>
+<div class="col up a4" style="gap: 10px"><div class="row sp"><b class="h3">New words</b><span class="xs t3">Tap to pick</span></div>
+<div class="row wr" style="gap: 8px"><sc-for list="{{words}}" as="w" hint-placeholder-count="5"><button type="button" lang="es" class="{{w.cls}}" aria-pressed="{{w.sel}}" onClick="{{w.pick}}" style="font-size: 14px">{{w.t}}<span class="xs" style="opacity: .7; font-weight: 500">{{w.en}}</span></button></sc-for></div>
+<button type="button" class="btn btn-o sm" style="height: 46px" onClick="{{addWords}}">{{addLabel}}</button></div>
+<div class="row" style="gap: 10px; padding-top: 4px"><a href="Chat.dc.html" class="btn btn-o" style="flex: 1; padding: 0 14px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-15.5 6.2L3 16 M3 21v-5h5"></path></svg>Again</a><a href="Scenes.dc.html" class="btn btn-i" style="flex: 2; padding: 0 14px">Next: Hostel<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</div></div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="bottom: 30px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}</div></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._p); }
+  renderVals() {
+    const st = this.state || {};
+    const K = [['Grammar', 4, '1 slip'], ['Vocabulary', 5, 'Spot on'], ['Pronunciation', 4, 'Work on “ll”'], ['Fluency', 3, '1.8 s pauses']];
+    const F = [['Grammar', '#ffe8e1', '#b33a1c', 'un tostada', 'una tostada', 'Tostada ends in -a and is feminine, so it takes “una”.'], ['More natural', '#e8f0ff', '#1f3f8a', 'Quiero un café', '¿Me pones un café?', '“Quiero” is correct but blunt. In Spain, “¿Me pones…?” is how people order at a bar.']];
+    const W = [['la tostada', 'toast'], ['la mantequilla', 'butter'], ['para llevar', 'to go'], ['en efectivo', 'in cash'], ['que aproveche', 'enjoy your meal']];
+    const pick = st.pick || { 0: true, 1: true, 2: true, 3: true, 4: true };
+    const n = Object.values(pick).filter(Boolean).length;
+    const op = st.op || {};
+    const playing = !!st.pl;
+    return {
+      stats: [['4', 'things said'], ['94%', 'understood'], ['1', 'fix']].map(([v, l]) => ({ v, l })),
+      skills: K.map(([t, v, note], i) => ({ t, note, seg: [0, 1, 2, 3, 4].map((k) => ({ c: k < v ? (v >= 5 ? '#0f8a68' : v >= 4 ? '#2d6cf0' : '#ffbf3c') : '#eef2f8', d: (0.2 + i * 0.1 + k * 0.05).toFixed(2) + 's' })) })),
+      play: () => { this.setState({ pl: !playing }); clearTimeout(this._p); if (!playing) this._p = setTimeout(() => this.setState({ pl: false }), 6000); },
+      playLabel: playing ? 'Stop' : 'Play your answers', progW: playing ? '100%' : '0%', progT: playing ? '6s' : '0s',
+      fixes: F.map(([tag, tagBg, tagFg, from, to, why], i) => ({ tag, tagBg, tagFg, from, to, why, open: !!op[i], exp: op[i] ? 'true' : 'false', toggle: () => this.setState({ op: { ...op, [i]: !op[i] } }) })),
+      words: W.map(([t, en], i) => ({ t, en, cls: 'chip' + (pick[i] ? ' on' : ''), sel: pick[i] ? 'true' : 'false', pick: () => this.setState({ pick: { ...pick, [i]: !pick[i] } }) })),
+      addLabel: st.added ? 'Added to Words' : 'Add ' + n + ' to my review deck',
+      addWords: () => { if (st.added || !n) return; this.setState({ added: true, toast: n + ' words added. You’ll see them tomorrow.' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2000); },
+      toast: st.toast || ''
+    };
+  }
+}
+
+</script>
+</body>
+</html>

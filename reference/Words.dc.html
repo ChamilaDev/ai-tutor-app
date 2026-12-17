@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parley — Words</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./parley.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="col" style="padding: 20px 20px 8px; gap: 12px; flex: none">
+<div class="row sp"><span class="col"><b class="h1" style="font-size: 26px">Words</b><span class="sm t3">486 learned · picked from your scenes</span></span><button type="button" class="icb" aria-label="Search words"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg></button></div>
+<div class="row" style="gap: 10px"><div class="bar grow" style="height: 10px"><span style="width: {{pct}}; background: #0f8a68; transition: width .4s var(--ease); animation: none"></span></div><span class="xs t2" style="font-weight: 700; min-width: 64px; text-align: right">{{left}} left</span></div>
+</div>
+<div class="scr"><div class="col" style="padding: 10px 20px 20px; gap: 16px">
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; height: 392px">
+<div aria-hidden="true" style="position: absolute; inset: 22px 22px -6px; border-radius: 30px; background: #eef2f8"></div>
+<div aria-hidden="true" style="position: absolute; inset: 11px 11px 5px; border-radius: 30px; background: #f6f8fc; box-shadow: 0 0 0 1px #e3e8f0"></div>
+<button type="button" onClick="{{flip}}" aria-label="{{flipLabel}}" key="{{cardKey}}" style="position: absolute; inset: 0 0 16px; border: 0; padding: 0; background: none; cursor: pointer; perspective: 1200px; animation: {{cardAnim}}">
+<div style="position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s var(--ease); transform: {{rot}}">
+<div class="col" style="position: absolute; inset: 0; backface-visibility: hidden; border-radius: 30px; background: #ffffff; box-shadow: 0 0 0 1px #e3e8f0, 0 24px 40px -28px rgba(30,50,90,.5); padding: 22px; align-items: center; justify-content: center; gap: 10px; text-align: center">
+<span class="xs" style="position: absolute; top: 20px; left: 22px; padding: 4px 10px; border-radius: 999px; background: {{c.tint}}; font-weight: 700; color: #26324a">{{c.from}}</span>
+<b lang="es" class="dsp" style="font-size: 40px; font-weight: 800; line-height: 1.05">{{c.es}}</b><span class="sm t3">{{c.kind}}</span>
+<span class="row xs t3" style="position: absolute; bottom: 20px; gap: 6px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg>Tap to see the meaning</span>
+</div>
+<div class="col" style="position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); border-radius: 30px; background: #2d6cf0; color: #ffffff; padding: 24px; justify-content: center; gap: 14px">
+<span class="lbl" style="color: #dbe6ff">Means</span><b class="dsp" style="font-size: 34px; font-weight: 800; line-height: 1.05">{{c.en}}</b>
+<div class="col" style="gap: 4px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.14)"><span lang="es" style="font-size: 16px">{{c.ex}}</span><span class="sm" style="color: #dbe6ff">{{c.exEn}}</span></div>
+<span class="xs" style="color: #dbe6ff">{{c.seen}}</span>
+</div>
+</div>
+</button>
+</div>
+<div class="row" style="gap: 10px"><sc-for list="{{grades}}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{g.go}}" class="col" style="flex: 1; height: 64px; border-radius: 20px; border: 0; cursor: pointer; justify-content: center; align-items: center; gap: 2px; background: {{g.bg}}; color: {{g.fg}}; transition: transform .15s"><b style="font-size: 15px">{{g.t}}</b><span class="xs" style="opacity: .8">{{g.when}}</span></button></sc-for></div>
+<button type="button" class="row sm" onClick="{{speak}}" style="align-self: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: {{spBg}}; cursor: pointer; font-weight: 700; color: #26324a"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12"></path></svg>{{spLabel}}</button>
+</sc-if>
+<sc-if value="{{doneAll}}" hint-placeholder-val="{{ false }}"><div class="card col" style="padding: 28px 22px; gap: 12px; align-items: center; text-align: center; animation: pa-pop .45s var(--ease) both"><span class="av" style="width: 72px; height: 72px; background: #dcf5ec; color: #0f8a68"><svg class="i s34" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span><b class="h2">Review done for today</b><span class="sm t2">{{doneNote}}</span><button type="button" class="btn btn-o sm" onClick="{{restart}}">Go through them again</button></div></sc-if>
+<div class="col" style="gap: 10px"><b class="h3">Your decks</b>
+<sc-for list="{{decks}}" as="d" hint-placeholder-count="3"><div class="card row" style="padding: 12px 14px; gap: 12px"><span class="av" style="width: 42px; height: 42px; background: {{d.tint}}; color: #26324a; font-size: 13px">{{d.ini}}</span><span class="col grow" style="gap: 4px"><b class="sm">{{d.t}}</b><div class="bar" style="height: 6px"><span style="width: {{d.w}}; background: #2d6cf0"></span></div></span><span class="xs t3" style="min-width: 44px; text-align: right">{{d.n}}</span></div></sc-for>
+</div>
+</div></div>
+<nav class="tabs" aria-label="Main">
+<a href="Home.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Today</a>
+<a href="Scenes.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"></path></svg>Scenes</a>
+<a href="Chat.dc.html" class="tab" aria-label="Talk to Lucía"><span class="talk"><svg class="i s26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"></path></svg></span></a>
+<a href="Words.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h12a1 1 0 0 1 1 1v12 M4 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"></path></svg>Words</a>
+<a href="Progress.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg>Progress</a>
+</nav>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._s); }
+  renderVals() {
+    const st = this.state || {};
+    const D = [
+      ['la tostada', 'noun · feminine', 'toast', 'Una tostada con tomate, por favor.', 'Toast with tomato, please.', 'At a café', '#fff3d6', 'Seen 3 times · you mixed up un/una once'],
+      ['para llevar', 'phrase', 'to take away', '¿Para tomar aquí o para llevar?', 'For here or to take away?', 'At a café', '#fff3d6', 'New from today’s scene'],
+      ['el andén', 'noun · masculine', 'the platform', 'El tren sale del andén dos.', 'The train leaves from platform two.', 'Metro ticket', '#e8f0ff', 'Seen 4 times'],
+      ['¿me pones…?', 'phrase · Spain', 'can I get…?', '¿Me pones un café con leche?', 'Can I get a white coffee?', 'At a café', '#fff3d6', 'Suggested by Lucía'],
+      ['encantada', 'adjective', 'nice to meet you', '¡Encantada! Soy Ana.', 'Nice to meet you! I’m Ana.', 'Meeting people', '#dcf5ec', 'Seen 6 times · almost learned'],
+      ['la mantequilla', 'noun · feminine', 'butter', '¿Con mantequilla o con tomate?', 'With butter or with tomato?', 'At a café', '#fff3d6', 'New from today’s scene']
+    ];
+    const TOTAL = 18;
+    const i = st.i ?? 0;
+    const done = i >= D.length;
+    const c = D[Math.min(i, D.length - 1)];
+    const flipped = !!st.f;
+    const out = st.out;
+    const tally = st.tally || { again: 0, hard: 0, good: 0 };
+    const go = (k, dir) => { if (out || done) return; this.setState({ out: dir, tally: { ...tally, [k]: tally[k] + 1 } }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ i: i + 1, f: false, out: null }), 320); };
+    return {
+      pct: Math.round(((TOTAL - D.length) + Math.min(i, D.length)) / TOTAL * 100) + '%', left: done ? 'All done' : (D.length - i) + ' of ' + TOTAL,
+      hasCard: !done, doneAll: done,
+      c: { es: c[0], kind: c[1], en: c[2], ex: c[3], exEn: c[4], from: c[5], tint: c[6], seen: c[7] },
+      cardKey: 'k' + i, rot: flipped ? 'rotateY(180deg)' : 'none', flip: () => this.setState({ f: !flipped }), flipLabel: flipped ? 'Show the Spanish' : 'Show the meaning',
+      cardAnim: out === 'l' ? 'pa-out-l .32s var(--ease) both' : out === 'r' ? 'pa-out-r .32s var(--ease) both' : 'pa-pop .35s var(--ease) both',
+      grades: [['Again', 'in 10 min', '#ffe8e1', '#b33a1c', 'again', 'l'], ['Hard', 'tomorrow', '#eef2f8', '#26324a', 'hard', 'l'], ['Got it', 'in 4 days', '#0f8a68', '#ffffff', 'good', 'r']].map(([t, when, bg, fg, k, dir]) => ({ t, when, bg, fg, go: () => go(k, dir) })),
+      speak: () => { this.setState({ sp: true }); clearTimeout(this._s); this._s = setTimeout(() => this.setState({ sp: false }), 1400); }, spLabel: st.sp ? 'Playing…' : 'Hear it said slowly', spBg: st.sp ? '#ffe8e1' : '#eef2f8',
+      doneNote: tally.good + ' got it, ' + tally.hard + ' hard, ' + tally.again + ' to see again. Lucía will use the tricky ones in your next scene.',
+      restart: () => this.setState({ i: 0, f: false, tally: { again: 0, hard: 0, good: 0 } }),
+      decks: [['At a café', 'CA', '#fff3d6', 24, 31], ['Metro and travel', 'MT', '#e8f0ff', 38, 42], ['Meeting people', 'MP', '#dcf5ec', 51, 52]].map(([t, ini, tint, a, b]) => ({ t, ini, tint, w: Math.round(a / b * 100) + '%', n: a + '/' + b }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

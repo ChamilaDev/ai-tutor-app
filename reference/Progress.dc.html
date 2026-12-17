@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parley — Progress</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./parley.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pa" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="row sp" style="padding: 20px 20px 8px; flex: none"><b class="h1" style="font-size: 26px">Progress</b><button type="button" class="icb" aria-label="Settings"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button></div>
+<div class="scr"><div class="col" style="padding: 8px 20px 24px; gap: 16px">
+<div class="up a1" style="border-radius: 28px; background: #2d6cf0; color: #ffffff; padding: 20px; position: relative; overflow: hidden">
+<div class="row" style="gap: 18px">
+<svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"></circle><circle cx="52" cy="52" r="44" fill="none" stroke="#ffbf3c" stroke-width="10" stroke-linecap="round" stroke-dasharray="177 277" transform="rotate(-90 52 52)" style="--c: 277; animation: pa-draw 1.2s var(--ease) .2s both"></circle><text x="52" y="50" text-anchor="middle" font-family="Bricolage Grotesque" font-size="26" font-weight="800" fill="#ffffff">64%</text><text x="52" y="68" text-anchor="middle" font-family="Figtree" font-size="11" fill="#dbe6ff">to B1</text></svg>
+<div class="col" style="gap: 6px"><span class="lbl" style="color: #dbe6ff">Your level</span><span class="row dsp" style="gap: 8px; font-size: 30px; font-weight: 800">A2<svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span style="color: #bcd0ff">B1</span></span><span class="sm" style="color: #e3ecff">About 9 weeks to B1 at 15 minutes a day.</span></div>
+</div></div>
+<div class="card col up a2" style="padding: 16px 18px; gap: 14px">
+<div class="row sp"><b class="h3">Minutes talking</b><div class="row" style="padding: 3px; border-radius: 999px; background: #eef2f8; gap: 2px"><sc-for list="{{ranges}}" as="r" hint-placeholder-count="2"><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.sel}}" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 700; font-size: 13px; background: {{r.bg}}; color: #26324a; box-shadow: {{r.sh}}; transition: all .2s">{{r.t}}</button></sc-for></div></div>
+<div class="row" style="align-items: baseline; gap: 8px"><span class="dsp" style="font-size: 34px; font-weight: 800; line-height: 1">{{total}}</span><span class="sm t3">{{totalNote}}</span></div>
+<div style="position: relative; height: 130px"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: {{goalY}}px; border-top: 1.5px dashed #e4512f"><span class="xs" style="position: absolute; right: 0; top: -20px; color: #e4512f; font-weight: 700">{{goalLabel}}</span></div>
+<div class="row" style="height: 130px; align-items: flex-end; gap: 10px; position: relative" key="{{rangeKey}}"><sc-for list="{{bars}}" as="b" hint-placeholder-count="7"><button type="button" onClick="{{b.pick}}" aria-label="{{b.aria}}" class="col" style="flex: 1; height: 130px; justify-content: flex-end; align-items: center; gap: 6px; border: 0; background: none; padding: 0; cursor: pointer"><sc-if value="{{b.on}}" hint-placeholder-val="{{ false }}"><span class="xs" style="font-weight: 800; animation: pa-fade .2s both">{{b.v}}</span></sc-if><span style="width: 100%; height: {{b.h}}px; border-radius: 10px; background: {{b.c}}; transform-origin: bottom; animation: pa-growy .7s var(--ease) {{b.d}} both"></span></button></sc-for></div></div>
+<div class="row" style="gap: 10px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="7"><span class="xs t3" style="flex: 1; text-align: center; font-weight: {{b.fw}}">{{b.l}}</span></sc-for></div>
+</div>
+<div class="row up a3" style="gap: 10px"><sc-for list="{{skills}}" as="s" hint-placeholder-count="4"><div class="card col" style="flex: 1; padding: 12px 8px; gap: 6px; align-items: center"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#eef2f8" stroke-width="5"></circle><circle cx="24" cy="24" r="19" fill="none" stroke="{{s.c}}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{s.dash}} 120" transform="rotate(-90 24 24)"></circle><text x="24" y="28" text-anchor="middle" font-family="Figtree" font-size="12" font-weight="800" fill="#26324a">{{s.v}}</text></svg><span class="xs" style="font-weight: 700">{{s.t}}</span></div></sc-for></div>
+<div class="card col up a4" style="padding: 16px 18px; gap: 12px">
+<div class="row sp"><b class="h3">December</b><span class="row xs" style="gap: 6px; color: #7a4f00; font-weight: 700"><span style="color: #e08a00"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6-4-9-1.5 2-2 3-3 3-1 0-1.5-2-1.5-4C7 7 5 10 5 15c0 4.3 3 7 7 7z"></path></svg></span>23-day streak</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px"><sc-for list="{{dows}}" as="w" hint-placeholder-count="7"><span class="xs t3" style="text-align: center">{{w}}</span></sc-for><sc-for list="{{cal}}" as="c" hint-placeholder-count="31"><span style="grid-column-start: {{c.gc}}; aspect-ratio: 1; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: {{c.bg}}; color: {{c.fg}}; box-shadow: {{c.sh}}">{{c.n}}</span></sc-for></div>
+</div>
+<div class="card col up a5" style="padding: 16px 18px; gap: 12px">
+<div class="row" style="gap: 10px"><span class="av" style="width: 36px; height: 36px; background: #fff3d6; color: #26324a; font-size: 13px">LU</span><span class="col"><b class="sm">What Lucía noticed this week</b><span class="xs t3">From 9 conversations</span></span></div>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="3"><div class="row" style="gap: 12px; align-items: flex-start"><span style="width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; background: {{n.bg}}; color: {{n.fg}}; font-size: 13px; font-weight: 800">{{n.mark}}</span><span class="col" style="gap: 2px"><b class="sm">{{n.t}}</b><span class="xs t2">{{n.d}}</span></span></div></sc-for>
+</div>
+</div></div>
+<nav class="tabs" aria-label="Main">
+<a href="Home.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Today</a>
+<a href="Scenes.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"></path></svg>Scenes</a>
+<a href="Chat.dc.html" class="tab" aria-label="Talk to Lucía"><span class="talk"><svg class="i s26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"></path></svg></span></a>
+<a href="Words.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h12a1 1 0 0 1 1 1v12 M4 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"></path></svg>Words</a>
+<a href="Progress.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg>Progress</a>
+</nav>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const r = st.r ?? 0;
+    const WK = [['M', 16], ['T', 22], ['W', 15], ['T', 9], ['F', 0], ['S', 0], ['S', 0]];
+    const MO = [['1–7', 104], ['8–14', 118], ['15–21', 62], ['22–28', 0], ['29–31', 0]];
+    const data = r === 0 ? WK : MO;
+    const max = r === 0 ? 25 : 130;
+    const goal = r === 0 ? 15 : 105;
+    const cur = r === 0 ? 3 : 2;
+    const sel = st.sel ?? cur;
+    const tot = data.reduce((s, d) => s + d[1], 0);
+    return {
+      ranges: ['Week', 'Month'].map((t, i) => ({ t, sel: i === r ? 'true' : 'false', bg: i === r ? '#ffffff' : 'transparent', sh: i === r ? '0 1px 2px rgba(30,50,90,.15)' : 'none', pick: () => this.setState({ r: i, sel: null }) })),
+      rangeKey: 'r' + r, total: tot + ' min', totalNote: r === 0 ? 'this week · 15 a day is your goal' : 'in December so far',
+      goalY: Math.round(goal / max * 104), goalLabel: r === 0 ? 'Goal 15' : 'Goal 105',
+      bars: data.map(([l, v], i) => ({ l, v: v + ' min', on: i === sel && v > 0, h: v ? Math.max(8, Math.round(v / max * 104)) : 6, c: i === cur ? '#e4512f' : v ? '#2d6cf0' : '#eef2f8', d: (i * 0.05).toFixed(2) + 's', fw: i === cur ? 800 : 500, aria: l + ': ' + v + ' minutes', pick: () => this.setState({ sel: i }) })),
+      skills: [['Speaking', 72, '#e4512f'], ['Listening', 81, '#0f8a68'], ['Reading', 68, '#2d6cf0'], ['Grammar', 59, '#e0a100']].map(([t, v, c]) => ({ t, v, c, dash: (v / 100 * 119.4).toFixed(1) })),
+      dows: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+      cal: Array.from({ length: 31 }, (_, i) => { const n = i + 1; const past = n < 17; const today = n === 17; return { n, gc: n === 1 ? 2 : 'auto', bg: past ? '#ffbf3c' : today ? '#ffffff' : '#f3f6fb', fg: past ? '#26324a' : today ? '#e4512f' : '#98a3b8', sh: today ? 'inset 0 0 0 2px #e4512f' : 'none' }; }),
+      notes: [['!', '#ffe8e1', '#b33a1c', 'un / una mix-ups', '3 times this week, always with words ending in -a. Today’s café scene practises it.'], ['✓', '#dcf5ec', '#0f8a68', 'Past tense is clicking', 'You used “fui” and “comí” correctly 8 times in a row.'], ['→', '#e8f0ff', '#1f3f8a', 'Numbers slow you down', 'You pause about 2 seconds before prices. We’ll add a quick numbers drill.']].map(([mark, bg, fg, t, d]) => ({ mark, bg, fg, t, d }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>
