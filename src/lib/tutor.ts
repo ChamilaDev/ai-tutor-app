@@ -129,7 +129,33 @@ export async function buildScene(text: string): Promise<CustomScene> {
   return { prompt: text, title, who, goals, minutes: 6 }
 }
 
-/** How the conversation went. Scripted, so it's the same for every scene and log. */
-export function review(_sceneId: string, _log: Message[]): typeof REVIEW {
-  return REVIEW
+export type Review = typeof REVIEW
+
+/** How the conversation went. The marks are scripted; what was said and fixed comes from the conversation. */
+export function review(sceneId: string, log: Message[]): Review {
+  const said = log.flatMap((message) => (message.from === 'learner' ? [message] : []))
+  if (said.length === 0) return REVIEW
+
+  const corrections = said.flatMap(({ correction }) => correction ?? [])
+  const result: Review = {
+    ...REVIEW,
+    stats: [
+      { value: String(said.length), label: 'things said' },
+      REVIEW.stats[1],
+      { value: String(corrections.length), label: corrections.length === 1 ? 'fix' : 'fixes' },
+    ],
+    answersLength: `${Math.floor((said.length * 6) / 60)}:${String((said.length * 6) % 60).padStart(2, '0')}`,
+  }
+  if (sceneId === 'cafe') return result
+
+  // The scripted fixes and words are about breakfast, so other scenes only show their own.
+  return {
+    ...result,
+    minutes: SCENES.find((s) => s.id === sceneId)?.minutes ?? REVIEW.minutes,
+    skills: REVIEW.skills.map((skill) =>
+      skill.name === 'Grammar' && corrections.length === 0 ? { ...skill, score: 5, note: 'No slips' } : skill,
+    ),
+    fixes: [...new Set(corrections)].map(({ kind, wrong, right, why }) => ({ kind, wrong, right, why })),
+    newWords: [],
+  }
 }

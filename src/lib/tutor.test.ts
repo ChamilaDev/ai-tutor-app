@@ -98,6 +98,10 @@ it.each([
   expect((await scene).goals).toHaveLength(3)
 })
 
-it('reviews a scene', () => {
+it('reviews a scene', async () => {
   expect(review('cafe', [])).toBe(REVIEW)
+  // The café as scripted: one line in the opening, then three turns
+  const said = ['Con tomate', 'Para llevar', 'Con tarjeta'].map((text) => ({ from: 'learner' as const, text }))
+  expect(review('cafe', [...opening('cafe'), ...said])).toEqual(REVIEW)
+  expect(review('hostel', said)).toMatchObject({ minutes: 7, fixes: [], newWords: [], answersLength: '0:18' })
 })

@@ -89,5 +89,5 @@ input:focus-visible, textarea:focus-visible { outline-offset: -1.5px; }
 @utility fix { text-decoration: underline wavy var(--fix-on-blue); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

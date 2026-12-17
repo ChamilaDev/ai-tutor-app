@@ -20,13 +20,13 @@ function Highlight({ text, pattern }: { text: string; pattern: RegExp }) {
 }
 
 function CorrectionDetails({ correction, scene, onClose }: { correction: Correction; scene: string; onClose: () => void }) {
-  const { wrong, right, rightEn, why, pattern, except, natural } = correction
+  const { wrong, right, rightEn, example, exampleEn, why, pattern, except, natural } = correction
   const saved = useWords((s) => s.saved.some((word) => word.es === right))
   const saveWords = useWords((s) => s.saveWords)
 
   const save = () => {
     tap()
-    saveWords([{ es: right, en: rightEn, scene }])
+    saveWords([{ es: right, en: rightEn, kind: 'phrase', example, exampleEn, scene }])
     showToast(`“${right}” added to your words`)
   }
 

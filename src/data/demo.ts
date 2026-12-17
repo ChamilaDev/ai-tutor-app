@@ -29,17 +29,17 @@ export const TODAY_TASKS = [
 export const TUTOR_NOTE = 'You keep saying “un tostada”. Words ending in -a are usually feminine, so it’s “una”. We’ll practise it at the café today.';
 
 export type SceneStatus = 'done' | 'current' | 'locked';
-export interface Scene { id: string; title: string; who: string; initials: string; tint: string; minutes: number; goals: string[]; sampleLine: string; sampleLineEn: string; status: SceneStatus }
+export interface Scene { id: string; title: string; short: string; who: string; initials: string; tint: string; minutes: number; goals: string[]; sampleLine: string; sampleLineEn: string; status: SceneStatus }
 export const UNIT = { language: 'Spanish', number: 3, of: 6, title: 'A week in Madrid' } as const;
 export const SCENES: Scene[] = [
-  { id: 'meeting', title: 'Meeting people', who: 'Ana at a language exchange', initials: 'AN', tint: '#dcf5ec', minutes: 5, goals: ['Say who you are', 'Ask where someone’s from', 'Swap numbers'], sampleLine: '¡Encantada! ¿De dónde eres?', sampleLineEn: 'Nice to meet you! Where are you from?', status: 'done' },
-  { id: 'metro', title: 'Buying a metro ticket', who: 'Pablo at the ticket desk', initials: 'PA', tint: '#e8f0ff', minutes: 5, goals: ['Ask for a 10-trip card', 'Understand the price', 'Ask which line to take'], sampleLine: '¿Bono de diez viajes o sencillo?', sampleLineEn: 'A ten-trip card or a single?', status: 'done' },
-  { id: 'cafe', title: 'At a café', who: 'Lucía, barista at Café Luna', initials: 'LU', tint: '#fff3d6', minutes: 6, goals: ['Order a drink', 'Order food', 'Pay and say goodbye'], sampleLine: '¡Buenos días! ¿Qué te pongo?', sampleLineEn: 'Good morning! What can I get you?', status: 'current' },
-  { id: 'hostel', title: 'Hostel check-in', who: 'Diego at reception', initials: 'DI', tint: '#ffe8e1', minutes: 7, goals: ['Give your booking name', 'Ask about breakfast', 'Ask for the wifi password'], sampleLine: 'Hola, ¿tienes una reserva?', sampleLineEn: 'Hi, do you have a booking?', status: 'locked' },
-  { id: 'directions', title: 'Asking for directions', who: 'A stranger in Sol', initials: 'SO', tint: '#e8f0ff', minutes: 6, goals: ['Ask the way to a museum', 'Follow left and right', 'Thank them'], sampleLine: 'Sigue recto y gira a la izquierda.', sampleLineEn: 'Go straight on and turn left.', status: 'locked' },
-  { id: 'tapas', title: 'Tapas with friends', who: 'Marta and Javi', initials: 'MJ', tint: '#dcf5ec', minutes: 8, goals: ['Order to share', 'Talk about your day', 'Split the bill'], sampleLine: '¿Pedimos unas bravas?', sampleLineEn: 'Shall we order some patatas bravas?', status: 'locked' },
-  { id: 'pharmacy', title: 'At the pharmacy', who: 'Carmen, the pharmacist', initials: 'CA', tint: '#eef2f8', minutes: 6, goals: ['Describe how you feel', 'Ask how to take it', 'Ask the price'], sampleLine: '¿Qué te pasa? ¿Desde cuándo?', sampleLineEn: 'What’s the matter? Since when?', status: 'locked' },
-  { id: 'train', title: 'Small talk on the train', who: 'An older man to Toledo', initials: 'TO', tint: '#fff3d6', minutes: 8, goals: ['Talk about where you’re from', 'Talk about your trip', 'Say goodbye politely'], sampleLine: '¿Es tu primera vez en España?', sampleLineEn: 'Is it your first time in Spain?', status: 'locked' }
+  { id: 'meeting', title: 'Meeting people', short: 'People', who: 'Ana at a language exchange', initials: 'AN', tint: '#dcf5ec', minutes: 5, goals: ['Say who you are', 'Ask where someone’s from', 'Swap numbers'], sampleLine: '¡Encantada! ¿De dónde eres?', sampleLineEn: 'Nice to meet you! Where are you from?', status: 'done' },
+  { id: 'metro', title: 'Buying a metro ticket', short: 'Metro', who: 'Pablo at the ticket desk', initials: 'PA', tint: '#e8f0ff', minutes: 5, goals: ['Ask for a 10-trip card', 'Understand the price', 'Ask which line to take'], sampleLine: '¿Bono de diez viajes o sencillo?', sampleLineEn: 'A ten-trip card or a single?', status: 'done' },
+  { id: 'cafe', title: 'At a café', short: 'Café', who: 'Lucía, barista at Café Luna', initials: 'LU', tint: '#fff3d6', minutes: 6, goals: ['Order a drink', 'Order food', 'Pay and say goodbye'], sampleLine: '¡Buenos días! ¿Qué te pongo?', sampleLineEn: 'Good morning! What can I get you?', status: 'current' },
+  { id: 'hostel', title: 'Hostel check-in', short: 'Hostel', who: 'Diego at reception', initials: 'DI', tint: '#ffe8e1', minutes: 7, goals: ['Give your booking name', 'Ask about breakfast', 'Ask for the wifi password'], sampleLine: 'Hola, ¿tienes una reserva?', sampleLineEn: 'Hi, do you have a booking?', status: 'locked' },
+  { id: 'directions', title: 'Asking for directions', short: 'Directions', who: 'A stranger in Sol', initials: 'SO', tint: '#e8f0ff', minutes: 6, goals: ['Ask the way to a museum', 'Follow left and right', 'Thank them'], sampleLine: 'Sigue recto y gira a la izquierda.', sampleLineEn: 'Go straight on and turn left.', status: 'locked' },
+  { id: 'tapas', title: 'Tapas with friends', short: 'Tapas', who: 'Marta and Javi', initials: 'MJ', tint: '#dcf5ec', minutes: 8, goals: ['Order to share', 'Talk about your day', 'Split the bill'], sampleLine: '¿Pedimos unas bravas?', sampleLineEn: 'Shall we order some patatas bravas?', status: 'locked' },
+  { id: 'pharmacy', title: 'At the pharmacy', short: 'Pharmacy', who: 'Carmen, the pharmacist', initials: 'CA', tint: '#eef2f8', minutes: 6, goals: ['Describe how you feel', 'Ask how to take it', 'Ask the price'], sampleLine: '¿Qué te pasa? ¿Desde cuándo?', sampleLineEn: 'What’s the matter? Since when?', status: 'locked' },
+  { id: 'train', title: 'Small talk on the train', short: 'Train', who: 'An older man to Toledo', initials: 'TO', tint: '#fff3d6', minutes: 8, goals: ['Talk about where you’re from', 'Talk about your trip', 'Say goodbye politely'], sampleLine: '¿Es tu primera vez en España?', sampleLineEn: 'Is it your first time in Spain?', status: 'locked' }
 ];
 export const PATH_X = [8, 150, 236, 150, 8, 150, 236, 150];
 export const PATH_STEP_Y = 108;
@@ -52,7 +52,7 @@ export const CUSTOM_SCENE_IDEAS = [
 
 // ---------- The café conversation (scripted tutor) ----------
 export interface TutorLine { es: string; en: string }
-export interface Correction { wrong: string; right: string; rightEn: string; kind: 'Grammar' | 'More natural'; why: string; pattern?: string; except?: string; natural?: string }
+export interface Correction { wrong: string; right: string; rightEn: string; example: string; exampleEn: string; kind: 'Grammar' | 'More natural'; why: string; pattern?: string; except?: string; natural?: string }
 export interface Option { say: string; keywords: string[]; reply: TutorLine }
 export interface Turn { options: Option[]; next: TutorLine; hint: string; completes: number /* objective index done after this turn */ }
 
@@ -65,7 +65,7 @@ export const CAFE = {
   ],
   objectivesDoneAtStart: 1,
   correction: {
-    wrong: 'un tostada', right: 'una tostada', rightEn: 'a piece of toast', kind: 'Grammar',
+    wrong: 'un tostada', right: 'una tostada', rightEn: 'a piece of toast', example: 'Una tostada con tomate, por favor.', exampleEn: 'A piece of toast with tomato, please.', kind: 'Grammar',
     why: 'Tostada is a feminine word, so it takes “una”, not “un”. Most nouns that end in -a are feminine.',
     pattern: 'una mesa · una cerveza · una galleta', except: 'but: el día, el mapa (the odd ones out)',
     natural: '¿Me pones un café con leche?'
@@ -117,7 +117,13 @@ export const REVIEW = {
     { kind: 'Grammar', wrong: 'un tostada', right: 'una tostada', why: 'Tostada ends in -a and is feminine, so it takes “una”.' },
     { kind: 'More natural', wrong: 'Quiero un café', right: '¿Me pones un café?', why: '“Quiero” is correct but blunt. In Spain, “¿Me pones…?” is how people order at a bar.' }
   ],
-  newWords: [{ es: 'la tostada', en: 'toast' }, { es: 'la mantequilla', en: 'butter' }, { es: 'para llevar', en: 'to go' }, { es: 'en efectivo', en: 'in cash' }, { es: 'que aproveche', en: 'enjoy your meal' }],
+  newWords: [
+    { es: 'la tostada', en: 'toast', kind: 'noun · feminine', example: 'Una tostada con tomate, por favor.', exampleEn: 'Toast with tomato, please.' },
+    { es: 'la mantequilla', en: 'butter', kind: 'noun · feminine', example: '¿Con mantequilla o con tomate?', exampleEn: 'With butter or with tomato?' },
+    { es: 'para llevar', en: 'to go', kind: 'phrase', example: '¿Para tomar aquí o para llevar?', exampleEn: 'For here or to take away?' },
+    { es: 'en efectivo', en: 'in cash', kind: 'phrase', example: 'En efectivo. Aquí tienes.', exampleEn: 'In cash. Here you are.' },
+    { es: 'que aproveche', en: 'enjoy your meal', kind: 'phrase', example: '¡Gracias! Que aproveche.', exampleEn: 'Thanks! Enjoy your meal.' }
+  ],
   answersLength: '0:24'
 };
 
