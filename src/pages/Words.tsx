@@ -1,5 +1,11 @@
 import { Placeholder } from '@/components/app/Placeholder'
+import { ScreenHeader } from '@/components/app/ScreenHeader'
 
 export default function Words() {
-  return <Placeholder title="Words" />
+  return (
+    <>
+      <ScreenHeader title="Words" />
+      <Placeholder />
+    </>
+  )
 }

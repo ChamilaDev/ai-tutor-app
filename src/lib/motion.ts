@@ -48,3 +48,17 @@ export const SWIPE_THRESHOLD = 110; // px dragged sideways to grade by swipe
 export const RING_MS = 1100;
 export const BAR_MS = 700;
 export const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
+
+/**
+ * The stack of full screens inside the app frame. `dir` comes from how deep each screen sits (tabs 0, chat 1, review 2):
+ * 1 = going deeper (new screen slides over from the right), -1 = going back (top screen slides away), 0 = same level (cross-fade).
+ */
+const underneath = { x: '-24%' };
+export const screenStack: Variants = {
+  enter: (dir: number) => (dir > 0 ? { x: '100%' } : dir < 0 ? underneath : { opacity: 0 }),
+  center: { x: 0, opacity: 1, transition: spring },
+  exit: (dir: number) =>
+    dir < 0 ? { x: '100%', transition: { duration: 0.25, ease } }
+    : dir > 0 ? { ...underneath, transition: { duration: 0.35, ease } }
+    : { opacity: 0, transition: { duration: 0.2 } }
+};

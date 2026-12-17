@@ -81,6 +81,8 @@ input, textarea { font-size: 16px; user-select: text; } /* 16px stops iOS zoomin
 @utility lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tx-3); }
 @utility card { background: var(--card); border-radius: 24px; box-shadow: var(--card-shadow); }
 @utility press { transition: transform .15s, background-color .2s, box-shadow .2s; &:active { transform: scale(.97); } }
+/* Grows the touch area of a smaller control to 44px without changing how it looks */
+@utility hit { position: relative; &::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); } }
 /* A mistake inside a learner bubble: yellow wavy underline (coral on light backgrounds) */
 @utility fix { text-decoration: underline wavy var(--fix-on-blue); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
 

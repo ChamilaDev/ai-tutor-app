@@ -1,5 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { AppFrame } from '@/components/app/AppFrame'
+import { PushLayout } from '@/components/app/PushLayout'
+import { TabLayout } from '@/components/app/TabLayout'
 import Chat from '@/pages/Chat'
 import NotFound from '@/pages/NotFound'
 import Progress from '@/pages/Progress'
@@ -17,12 +19,22 @@ export const router = createBrowserRouter([
     element: <AppFrame />,
     children: [
       { index: true, element: <Welcome /> },
-      { path: 'today', element: <Today /> },
-      { path: 'scenes', element: <Scenes /> },
-      { path: 'chat', element: <Chat /> },
-      { path: 'review', element: <Review /> },
-      { path: 'words', element: <Words /> },
-      { path: 'progress', element: <Progress /> },
+      {
+        element: <TabLayout />,
+        children: [
+          { path: 'today', element: <Today /> },
+          { path: 'scenes', element: <Scenes /> },
+          { path: 'words', element: <Words /> },
+          { path: 'progress', element: <Progress /> },
+        ],
+      },
+      {
+        element: <PushLayout />,
+        children: [
+          { path: 'chat', element: <Chat /> },
+          { path: 'review', element: <Review /> },
+        ],
+      },
     ],
   },
   { path: '*', element: <NotFound /> },

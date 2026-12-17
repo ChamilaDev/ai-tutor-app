@@ -1,5 +1,11 @@
 import { Placeholder } from '@/components/app/Placeholder'
+import { ScreenHeader } from '@/components/app/ScreenHeader'
 
 export default function Today() {
-  return <Placeholder title="Today" />
+  return (
+    <>
+      <ScreenHeader title="Today" />
+      <Placeholder />
+    </>
+  )
 }
