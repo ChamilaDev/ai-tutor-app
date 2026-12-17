@@ -28,6 +28,11 @@ export function isEmbed() {
   return hasFlag('embed') || window.self !== window.top
 }
 
+/** /app?intro=1 shows the welcome screen even after onboarding (the Showcase's Welcome chip). */
+export function forceIntro() {
+  return hasFlag('intro')
+}
+
 /** /?desktop=1 shows the Showcase page even on a phone. */
 export function forceDesktop() {
   return hasFlag('desktop')

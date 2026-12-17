@@ -1,9 +1,10 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { FrameContext } from '@/components/app/frame-context'
 import { Toast } from '@/components/ui/Toast'
 import { isEmbed } from '@/lib/device'
+import { reportScreen } from '@/lib/embed'
 import { screenStack } from '@/lib/motion'
 import { screenFor, useDirection } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
@@ -23,6 +24,8 @@ export function AppFrame() {
   const outlet = useOutlet()
   const { key, depth } = screenFor(pathname)
   const { dir, first } = useDirection(key, depth)
+
+  useEffect(() => reportScreen(pathname), [pathname])
 
   const screens = useRef<HTMLDivElement>(null)
   const locks = useRef(0)
