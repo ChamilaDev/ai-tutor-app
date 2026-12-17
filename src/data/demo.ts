@@ -148,6 +148,7 @@ export const DECKS = [
   { name: 'Meeting people', initials: 'MP', tint: '#dcf5ec', learned: 51, total: 52 }
 ];
 
+export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 export const MINUTES_WEEK = [{ day: 'M', min: 16 }, { day: 'T', min: 22 }, { day: 'W', min: 15 }, { day: 'T', min: 9 }, { day: 'F', min: 0 }, { day: 'S', min: 0 }, { day: 'S', min: 0 }];
 export const MINUTES_MONTH = [{ day: '1–7', min: 104 }, { day: '8–14', min: 118 }, { day: '15–21', min: 62 }, { day: '22–28', min: 0 }, { day: '29–31', min: 0 }];
 export const GOAL_LINES = { week: 15, month: 105 };

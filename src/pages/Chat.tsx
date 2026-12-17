@@ -10,6 +10,7 @@ import { useConversation } from '@/components/chat/useConversation'
 import { useMic } from '@/components/chat/useMic'
 import { TUTOR, type Correction } from '@/data/demo'
 import { stopSpeaking } from '@/lib/speech'
+import { useApp } from '@/store/app'
 import { useScenes } from '@/store/scenes'
 
 export default function Chat() {
@@ -27,7 +28,7 @@ export default function Chat() {
   const { log, typing, ended, suggestions, hint, send } = useConversation(id)
   const mic = useMic(suggestions[0] ?? '', (text) => send(text, true))
 
-  const [translateAll, setTranslateAll] = useState(false)
+  const [translateAll, setTranslateAll] = useState(useApp.getState().settings.translate)
   /** Messages that do the opposite of `translateAll` */
   const [flipped, setFlipped] = useState<number[]>([])
   const [fix, setFix] = useState<Correction | null>(null)

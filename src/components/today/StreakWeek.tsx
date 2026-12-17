@@ -1,9 +1,7 @@
 import { Flame } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
-import { MINUTES_WEEK, STREAK, TODAY } from '@/data/demo'
+import { DAY_NAMES, MINUTES_WEEK, STREAK, TODAY } from '@/data/demo'
 import { cn } from '@/lib/utils'
-
-const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 /** The week strip under the streak pill. `minutesLeft` is what today still needs. */
 export function StreakWeek({ id, minutesLeft }: { id: string; minutesLeft: number }) {

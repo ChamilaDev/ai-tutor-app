@@ -59,8 +59,17 @@ export function stopSpeaking() {
   window.speechSynthesis.cancel()
 }
 
+export type SpeakingSpeed = 'normal' | 'slower'
+const SPEED_RATES: Record<SpeakingSpeed, number> = { normal: 1, slower: 0.85 }
+let usualRate = SPEED_RATES.normal
+
+/** How fast every line is spoken, unless speak() is given its own rate. Comes from the settings. */
+export function setSpeakingSpeed(speed: SpeakingSpeed) {
+  usualRate = SPEED_RATES[speed]
+}
+
 /** Says a line and resolves when it's finished, interrupted or impossible. It never rejects. */
-export function speak(text: string, { lang = 'es-ES', rate = 1 }: { lang?: string; rate?: number } = {}): Promise<void> {
+export function speak(text: string, { lang = 'es-ES', rate = usualRate }: { lang?: string; rate?: number } = {}): Promise<void> {
   if (!canSpeak() || text.trim() === '') return Promise.resolve()
   const { speechSynthesis } = window
 

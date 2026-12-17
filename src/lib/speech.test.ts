@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { isListenSupported, isSpeaking, listen, speak, stop, subscribeSpeaking } from '@/lib/speech'
+import { isListenSupported, isSpeaking, listen, setSpeakingSpeed, speak, stop, subscribeSpeaking } from '@/lib/speech'
 
 class FakeRecognition {
   static last: FakeRecognition
@@ -19,6 +19,7 @@ class FakeRecognition {
 
 class FakeUtterance {
   voice: { lang: string } | null = null
+  rate = 0
   onend?: () => void
   text: string
   constructor(text: string) {
@@ -61,6 +62,19 @@ describe('speak', () => {
     await second
     expect(changes).toEqual([true, false])
     unsubscribe()
+  })
+})
+
+describe('setSpeakingSpeed', () => {
+  it('slows every line down, except the ones with their own rate', () => {
+    void speak('Hola')
+    setSpeakingSpeed('slower')
+    void speak('Hola')
+    void speak('Hola', { rate: 0.75 })
+    setSpeakingSpeed('normal')
+    void speak('Hola')
+    expect(spoken.map((u) => u.rate)).toEqual([1, 0.85, 0.75, 1])
+    spoken[3].onend?.()
   })
 })
 
