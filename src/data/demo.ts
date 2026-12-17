@@ -52,7 +52,7 @@ export const CUSTOM_SCENE_IDEAS = [
 
 // ---------- The café conversation (scripted tutor) ----------
 export interface TutorLine { es: string; en: string }
-export interface Correction { wrong: string; right: string; kind: 'Grammar' | 'More natural'; why: string; pattern?: string; except?: string; natural?: string }
+export interface Correction { wrong: string; right: string; rightEn: string; kind: 'Grammar' | 'More natural'; why: string; pattern?: string; except?: string; natural?: string }
 export interface Option { say: string; keywords: string[]; reply: TutorLine }
 export interface Turn { options: Option[]; next: TutorLine; hint: string; completes: number /* objective index done after this turn */ }
 
@@ -65,7 +65,7 @@ export const CAFE = {
   ],
   objectivesDoneAtStart: 1,
   correction: {
-    wrong: 'un tostada', right: 'una tostada', kind: 'Grammar',
+    wrong: 'un tostada', right: 'una tostada', rightEn: 'a piece of toast', kind: 'Grammar',
     why: 'Tostada is a feminine word, so it takes “una”, not “un”. Most nouns that end in -a are feminine.',
     pattern: 'una mesa · una cerveza · una galleta', except: 'but: el día, el mapa (the odd ones out)',
     natural: '¿Me pones un café con leche?'

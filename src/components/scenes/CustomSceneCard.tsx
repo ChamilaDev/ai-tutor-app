@@ -85,7 +85,7 @@ export function CustomSceneCard() {
           rows={2}
           value={text}
           onChange={(event) => describe(event.target.value)}
-          className="border-line bg-soft focus:border-blue resize-none rounded-2xl border-[1.5px] px-3.5 py-3 outline-none"
+          className="border-line bg-soft resize-none rounded-2xl border-[1.5px] px-3.5 py-3"
         />
       </label>
 

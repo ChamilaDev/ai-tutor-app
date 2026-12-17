@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils'
 interface Props {
   /** How many of the 3 stars were earned */
   earned?: number
-  /** sm: a still row under a scene. lg: pops in, middle star bigger and higher. */
-  size?: 'sm' | 'lg'
+  /** sm and md: a still row. lg: pops in, middle star bigger and higher. */
+  size?: 'sm' | 'md' | 'lg'
 }
 
 export function Stars({ earned = 3, size = 'sm' }: Props) {
@@ -18,7 +18,7 @@ export function Stars({ earned = 3, size = 'sm' }: Props) {
           className={cn(i < earned ? 'text-[#e0a100]' : 'text-line-2', big && 'animate-star', big && i === 1 && '-translate-y-2.5')}
           style={big ? { animationDelay: `${0.1 + i * 0.2}s` } : undefined}
         >
-          <Star size={big ? (i === 1 ? 48 : 40) : 12} fill="currentColor" strokeWidth={0} />
+          <Star size={big ? (i === 1 ? 48 : 40) : size === 'md' ? 20 : 12} fill="currentColor" strokeWidth={0} />
         </span>
       ))}
     </span>

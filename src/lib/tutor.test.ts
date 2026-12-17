@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CAFE, REVIEW, SCENES } from '@/data/demo'
 import { SCENE_BUILD_MS, TYPING_MS } from '@/lib/motion'
-import { buildScene, correctionFor, opening, reply, review } from '@/lib/tutor'
+import { buildScene, correctionFor, opening, reply, review, splitAround } from '@/lib/tutor'
 
 beforeEach(() => void vi.useFakeTimers())
 afterEach(() => void vi.useRealTimers())
@@ -60,6 +60,11 @@ describe('corrections', () => {
   it('catches "un tostada" however it is written', async () => {
     expect(correctionFor('Quiero UN  tostada, por favor')).toBe(CAFE.correction)
     expect((await say(0, 'un tostada con tomate')).correction).toBe(CAFE.correction)
+  })
+
+  it('finds the mistake in the text', () => {
+    expect(splitAround('Quiero UN  tostada, por favor', 'un tostada')).toEqual(['Quiero ', 'UN  tostada', ', por favor'])
+    expect(splitAround('Quiero una tostada', 'un tostada')).toBeNull()
   })
 
   it('leaves "una tostada" alone', () => {

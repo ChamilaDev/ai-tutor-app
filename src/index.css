@@ -75,6 +75,8 @@ input, textarea { font-size: 16px; user-select: text; } /* 16px stops iOS zoomin
 .safe-top { padding-top: max(16px, env(safe-area-inset-top)); }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible { outline-offset: -1.5px; }
+[tabindex="-1"]:focus-visible { outline: none; } /* focused by us (sheets, headings), not by the keyboard */
 
 /* ---------- Helpers ---------- */
 @utility display { font-family: var(--font-display); letter-spacing: -.03em; }

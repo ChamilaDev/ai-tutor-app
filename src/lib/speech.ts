@@ -131,12 +131,12 @@ export const isListenSupported = () => recognitionClass() !== undefined
 
 const REASONS = {
   unsupported: 'This browser can’t listen yet. Tap a line or type instead.',
-  denied: 'The microphone is blocked. You can allow it in your browser’s settings.',
-  'no-mic': 'No microphone found. Tap a line or type instead.',
+  denied: 'The mic is blocked, so here’s a sample answer.',
+  'no-mic': 'No microphone found, so here’s a sample answer.',
   'no-speech': 'I didn’t hear anything. Try again a little closer to the mic.',
-  network: 'Listening needs an internet connection. Tap a line or type instead.',
+  network: 'Listening needs the internet, so here’s a sample answer.',
   stopped: 'Stopped listening.',
-  failed: 'The microphone didn’t work this time. Please try again.',
+  failed: 'The mic didn’t work, so here’s a sample answer.',
 }
 export type ListenProblem = keyof typeof REASONS
 

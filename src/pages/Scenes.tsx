@@ -21,7 +21,7 @@ export default function Scenes() {
         eyebrow={`${UNIT.language} · Unit ${UNIT.number} of ${UNIT.of}`}
         title={UNIT.title}
         action={
-          <IconButton aria-label="All units" onClick={() => showToast(`Finish this unit to open unit ${UNIT.number + 1}`)}>
+          <IconButton aria-label="All units" onClick={() => showToast(`Finish this unit to open unit ${UNIT.number + 1}`, 'info')}>
             <List size={20} strokeWidth={1.8} aria-hidden="true" />
           </IconButton>
         }

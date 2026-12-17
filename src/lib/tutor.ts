@@ -8,8 +8,8 @@ import { SCENE_BUILD_MS, TYPING_MS } from '@/lib/motion'
 
 export type Message =
   | { from: 'tutor'; es: string; en: string }
-  /** `fix` is the part of the text that was wrong; `spoken` means said out loud, not typed or tapped. */
-  | { from: 'learner'; text: string; fix?: string; spoken?: boolean }
+  /** `spoken` means said out loud, not typed or tapped. `understood` and `correction` arrive with the reply. */
+  | { from: 'learner'; text: string; spoken?: boolean; understood?: boolean; correction?: Correction }
 
 export interface CustomScene {
   /** What the learner typed */
@@ -51,6 +51,14 @@ function normalise(text: string) {
 /** Is the phrase in the (normalised) text, starting at the beginning of a word? So "tomates" also counts as "tomate". */
 const says = (text: string, phrase: string) => ` ${text}`.includes(` ${phrase}`)
 
+/** Splits the learner's text around a mistake, however it was typed. Null when the exact words aren't there. */
+export function splitAround(text: string, wrong: string): [string, string, string] | null {
+  const match = new RegExp(`(?<!\\p{L})${wrong.split(' ').join('[^\\p{L}\\p{N}]+')}`, 'iu').exec(text)
+  if (!match) return null
+  const end = match.index + match[0].length
+  return [text.slice(0, match.index), match[0], text.slice(end)]
+}
+
 const turnsOf = (sceneId: string): Turn[] => (sceneId === 'cafe' ? CAFE.turns : GENERIC.turns)
 
 function matchOption(turn: Turn, text: string) {
@@ -65,7 +73,7 @@ function matchOption(turn: Turn, text: string) {
 export function opening(sceneId: string): Message[] {
   if (sceneId === 'cafe') {
     return CAFE.opening.map((line) =>
-      line.text === undefined ? { from: 'tutor', es: line.es, en: line.en } : { from: 'learner', text: line.text, fix: line.fix },
+      line.text === undefined ? { from: 'tutor', es: line.es, en: line.en } : { from: 'learner', text: line.text, understood: true, correction: correctionFor(line.text) },
     )
   }
   const scene = SCENES.find((s) => s.id === sceneId)
