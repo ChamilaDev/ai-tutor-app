@@ -29,17 +29,17 @@ export const TODAY_TASKS = [
 export const TUTOR_NOTE = 'You keep saying “un tostada”. Words ending in -a are usually feminine, so it’s “una”. We’ll practise it at the café today.';
 
 export type SceneStatus = 'done' | 'current' | 'locked';
-export interface Scene { id: string; title: string; who: string; initials: string; tint: string; minutes: number; goals: string[]; sampleLine: string; status: SceneStatus }
+export interface Scene { id: string; title: string; who: string; initials: string; tint: string; minutes: number; goals: string[]; sampleLine: string; sampleLineEn: string; status: SceneStatus }
 export const UNIT = { language: 'Spanish', number: 3, of: 6, title: 'A week in Madrid' } as const;
 export const SCENES: Scene[] = [
-  { id: 'meeting', title: 'Meeting people', who: 'Ana at a language exchange', initials: 'AN', tint: '#dcf5ec', minutes: 5, goals: ['Say who you are', 'Ask where someone’s from', 'Swap numbers'], sampleLine: '¡Encantada! ¿De dónde eres?', status: 'done' },
-  { id: 'metro', title: 'Buying a metro ticket', who: 'Pablo at the ticket desk', initials: 'PA', tint: '#e8f0ff', minutes: 5, goals: ['Ask for a 10-trip card', 'Understand the price', 'Ask which line to take'], sampleLine: '¿Bono de diez viajes o sencillo?', status: 'done' },
-  { id: 'cafe', title: 'At a café', who: 'Lucía, barista at Café Luna', initials: 'LU', tint: '#fff3d6', minutes: 6, goals: ['Order a drink', 'Order food', 'Pay and say goodbye'], sampleLine: '¡Buenos días! ¿Qué te pongo?', status: 'current' },
-  { id: 'hostel', title: 'Hostel check-in', who: 'Diego at reception', initials: 'DI', tint: '#ffe8e1', minutes: 7, goals: ['Give your booking name', 'Ask about breakfast', 'Ask for the wifi password'], sampleLine: 'Hola, ¿tienes una reserva?', status: 'locked' },
-  { id: 'directions', title: 'Asking for directions', who: 'A stranger in Sol', initials: 'SO', tint: '#e8f0ff', minutes: 6, goals: ['Ask the way to a museum', 'Follow left and right', 'Thank them'], sampleLine: 'Sigue recto y gira a la izquierda.', status: 'locked' },
-  { id: 'tapas', title: 'Tapas with friends', who: 'Marta and Javi', initials: 'MJ', tint: '#dcf5ec', minutes: 8, goals: ['Order to share', 'Talk about your day', 'Split the bill'], sampleLine: '¿Pedimos unas bravas?', status: 'locked' },
-  { id: 'pharmacy', title: 'At the pharmacy', who: 'Carmen, the pharmacist', initials: 'CA', tint: '#eef2f8', minutes: 6, goals: ['Describe how you feel', 'Ask how to take it', 'Ask the price'], sampleLine: '¿Qué te pasa? ¿Desde cuándo?', status: 'locked' },
-  { id: 'train', title: 'Small talk on the train', who: 'An older man to Toledo', initials: 'TO', tint: '#fff3d6', minutes: 8, goals: ['Talk about where you’re from', 'Talk about your trip', 'Say goodbye politely'], sampleLine: '¿Es tu primera vez en España?', status: 'locked' }
+  { id: 'meeting', title: 'Meeting people', who: 'Ana at a language exchange', initials: 'AN', tint: '#dcf5ec', minutes: 5, goals: ['Say who you are', 'Ask where someone’s from', 'Swap numbers'], sampleLine: '¡Encantada! ¿De dónde eres?', sampleLineEn: 'Nice to meet you! Where are you from?', status: 'done' },
+  { id: 'metro', title: 'Buying a metro ticket', who: 'Pablo at the ticket desk', initials: 'PA', tint: '#e8f0ff', minutes: 5, goals: ['Ask for a 10-trip card', 'Understand the price', 'Ask which line to take'], sampleLine: '¿Bono de diez viajes o sencillo?', sampleLineEn: 'A ten-trip card or a single?', status: 'done' },
+  { id: 'cafe', title: 'At a café', who: 'Lucía, barista at Café Luna', initials: 'LU', tint: '#fff3d6', minutes: 6, goals: ['Order a drink', 'Order food', 'Pay and say goodbye'], sampleLine: '¡Buenos días! ¿Qué te pongo?', sampleLineEn: 'Good morning! What can I get you?', status: 'current' },
+  { id: 'hostel', title: 'Hostel check-in', who: 'Diego at reception', initials: 'DI', tint: '#ffe8e1', minutes: 7, goals: ['Give your booking name', 'Ask about breakfast', 'Ask for the wifi password'], sampleLine: 'Hola, ¿tienes una reserva?', sampleLineEn: 'Hi, do you have a booking?', status: 'locked' },
+  { id: 'directions', title: 'Asking for directions', who: 'A stranger in Sol', initials: 'SO', tint: '#e8f0ff', minutes: 6, goals: ['Ask the way to a museum', 'Follow left and right', 'Thank them'], sampleLine: 'Sigue recto y gira a la izquierda.', sampleLineEn: 'Go straight on and turn left.', status: 'locked' },
+  { id: 'tapas', title: 'Tapas with friends', who: 'Marta and Javi', initials: 'MJ', tint: '#dcf5ec', minutes: 8, goals: ['Order to share', 'Talk about your day', 'Split the bill'], sampleLine: '¿Pedimos unas bravas?', sampleLineEn: 'Shall we order some patatas bravas?', status: 'locked' },
+  { id: 'pharmacy', title: 'At the pharmacy', who: 'Carmen, the pharmacist', initials: 'CA', tint: '#eef2f8', minutes: 6, goals: ['Describe how you feel', 'Ask how to take it', 'Ask the price'], sampleLine: '¿Qué te pasa? ¿Desde cuándo?', sampleLineEn: 'What’s the matter? Since when?', status: 'locked' },
+  { id: 'train', title: 'Small talk on the train', who: 'An older man to Toledo', initials: 'TO', tint: '#fff3d6', minutes: 8, goals: ['Talk about where you’re from', 'Talk about your trip', 'Say goodbye politely'], sampleLine: '¿Es tu primera vez en España?', sampleLineEn: 'Is it your first time in Spain?', status: 'locked' }
 ];
 export const PATH_X = [8, 150, 236, 150, 8, 150, 236, 150];
 export const PATH_STEP_Y = 108;
@@ -88,6 +88,26 @@ export const CAFE = {
   fallback: { es: '¿Perdona? No te he entendido bien.', en: 'Sorry? I didn’t quite catch that.' },
   typingMs: 1200,
   listenMs: 1800
+};
+
+// ---------- Every other scene: a short conversation that fits any situation ----------
+/** An option with no keywords accepts anything the learner says. */
+export const GENERIC = {
+  opening: { es: '¡Hola! ¿En qué te puedo ayudar?', en: 'Hello! How can I help you?' } as TutorLine,
+  turns: [
+    { options: [
+        { say: 'Hola. Un momento, por favor.', keywords: [], reply: { es: 'Claro, sin prisa.', en: 'Of course, no rush.' } },
+        { say: '¿Puedes hablar más despacio?', keywords: ['despacio', 'repetir', 'repites'], reply: { es: 'Sí, perdona. Voy más despacio.', en: 'Yes, sorry. I’ll slow down.' } }
+      ], next: { es: 'Cuéntame, ¿qué necesitas?', en: 'Tell me, what do you need?' }, hint: 'Try “¿Puedes ___, por favor?” (Can you ___, please?)', completes: 0 },
+    { options: [
+        { say: 'Necesito ayuda, por favor.', keywords: [], reply: { es: 'Muy bien, te ayudo.', en: 'Very good, I’ll help you.' } },
+        { say: 'Tengo una pregunta.', keywords: ['pregunta'], reply: { es: 'Pregunta, pregunta.', en: 'Go ahead, ask.' } }
+      ], next: { es: 'Ya está. ¿Necesitas algo más?', en: 'All done. Do you need anything else?' }, hint: 'Start with “Necesito ___” (I need ___).', completes: 1 },
+    { options: [
+        { say: 'No, eso es todo. Gracias.', keywords: [], reply: { es: '¡De nada! Lo has hecho muy bien.', en: 'You’re welcome! You did really well.' } },
+        { say: 'Muchas gracias por todo.', keywords: ['gracias'], reply: { es: '¡A ti! Ha sido un placer.', en: 'Thank you! It’s been a pleasure.' } }
+      ], next: { es: '¡Hasta luego!', en: 'See you later!' }, hint: '“Eso es todo” means that’s all.', completes: 2 }
+  ] as Turn[]
 };
 
 export const REVIEW = {

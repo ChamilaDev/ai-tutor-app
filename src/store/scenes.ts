@@ -1,13 +1,8 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { CAFE, SCENES, type SceneStatus } from '@/data/demo'
-import type { CustomScene } from '@/lib/tutor'
+import type { CustomScene, Message } from '@/lib/tutor'
 import { registerStore, STORAGE_PREFIX } from '@/store/reset'
-
-export type Message =
-  | { from: 'tutor'; es: string; en: string }
-  /** `fix` is the part of the text that was wrong; `spoken` means said out loud, not typed or tapped. */
-  | { from: 'learner'; text: string; fix?: string; spoken?: boolean }
 
 interface ScenesState {
   status: Record<string, SceneStatus>
